@@ -78,6 +78,9 @@ body.dark .mirror-form label,body.dark .mirror-result ul{color:var(--muted)}
 .result-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:4px}
 .mirror-dest-report{margin:0 0 18px}
 .mirror-dest-report + h4{margin-top:4px}
+.dest-actions{margin:14px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.dest-go-home{display:inline-flex}
+.dest-redirect-note{margin:0;font-size:13px;color:var(--muted)}
 body.dark .dest-report{background:#17394b;border-color:#315568}
 body.dark .dest-badge.dest-ok{background:#1d4d3a;border-color:#2f6b52;color:#d7f5e4}
 body.dark .dest-badge.dest-warn{background:#4a3218;border-color:#6b4a22;color:#ffd9a8}

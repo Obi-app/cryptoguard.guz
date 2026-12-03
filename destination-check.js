@@ -18,6 +18,12 @@
     return new URL(text.includes('://') ? text : 'https://' + text);
   }
 
+  /** Site home page for a destination query (scheme + host + /), Google-style. */
+  function homepageUrl(raw) {
+    const url = normalizeUrl(raw);
+    return url.origin + '/';
+  }
+
   function localSignals(url) {
     const signals = [];
     if (url.protocol === 'https:') signals.push({ level: 'ok', text: 'Uses HTTPS in the address.' });
@@ -123,13 +129,15 @@
     };
   }
 
-  function renderReport(container, report, title) {
+  function renderReport(container, report, title, options) {
     if (!container || !report) return;
+    const opts = options || {};
     container.hidden = false;
     container.innerHTML = '';
     const head = document.createElement('div');
     head.className = 'dest-report-head';
     const h = document.createElement('h2');
+    h.id = opts.headingId || 'destHeading';
     h.textContent = title || 'Destination check';
     const status = document.createElement('p');
     status.className = 'dest-summary dest-' + (report.ok ? 'ok' : 'warn');
@@ -155,6 +163,23 @@
     note.textContent = 'CryptoGuard connects to the destination for DNS and basic reachability only. This is not a malware, phishing, or Guardian threat scan and cannot certify a site as safe.';
     container.appendChild(head);
     container.appendChild(ul);
+    if (opts.homeUrl) {
+      const actions = document.createElement('div');
+      actions.className = 'dest-actions';
+      const go = document.createElement('a');
+      go.className = 'software-primary dest-go-home';
+      go.href = opts.homeUrl;
+      go.rel = 'noopener noreferrer';
+      go.textContent = opts.goLabel || 'Go to homepage →';
+      actions.appendChild(go);
+      if (opts.redirectNote) {
+        const redirect = document.createElement('p');
+        redirect.className = 'dest-redirect-note';
+        redirect.textContent = opts.redirectNote;
+        actions.appendChild(redirect);
+      }
+      container.appendChild(actions);
+    }
     container.appendChild(note);
   }
 
@@ -168,6 +193,7 @@
 
   global.CryptoGuardDestination = {
     looksLikeDestination,
+    homepageUrl,
     checkDestination,
     renderReport,
     badgeForReport

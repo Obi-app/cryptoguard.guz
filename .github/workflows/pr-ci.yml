@@ -11,7 +11,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Check out site
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Build public-only site
         run: bash scripts/build-public-site.sh
       - name: Syntax-check JavaScript

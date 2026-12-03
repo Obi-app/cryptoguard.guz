@@ -14,6 +14,7 @@ Open `index.html` in a modern browser to preview, or run `npm start` for the loc
 - Topic chips that open results right away
 - Public settings: appearance, Safe Search request, topic-chip CryptoGuard AI preference, result tab preference, region, language preference, larger text, reduced motion, and local preference storage
 - No sign-in required for public preferences
+- Separate original privacy notices for public visitors (`privacy-public.html`) and the main owner (`privacy-owner.html`), linked from `privacy.html`
 
 ## Important demo limitations
 - CryptoGuard Search keeps results on CryptoGuard.guz (`results.html`) using a CryptoGuard content index plus open Wikipedia references. This is not a full web crawler or Google-scale index.
@@ -26,7 +27,7 @@ Open `index.html` in a modern browser to preview, or run `npm start` for the loc
 - No backend, user accounts, authentication, owner controls, billing, or live crypto market data are included.
 
 ## Copyright
-The page uses original CryptoGuard-authored layout, wording, styling, and a simple custom shield mark. It does not use Google logos, Google source code, or copied proprietary assets. General search-engine usability conventions are not exclusive to one provider.
+The page uses original CryptoGuard-authored layout, wording, styling, and a simple custom shield mark. It does not use Google logos, Google source code, Google privacy-policy text, or copied proprietary assets. Separating public and owner privacy notices is a common website practice; the CryptoGuard notices are original project text, not a copy of another company’s policy. General search-engine usability conventions are not exclusive to one provider.
 
 ## Security and maintenance
 

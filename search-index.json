@@ -12,10 +12,22 @@
     "href": "./#searchForm"
   },
   {
-    "title": "Privacy Receipt",
-    "summary": "This demo does not create an account. Preferences can stay in your browser with local storage when you choose to remember them.",
-    "tags": ["privacy", "receipt", "local storage", "preferences", "account"],
-    "href": "./#privacy-note"
+    "title": "Public privacy notice",
+    "summary": "CryptoGuard.guz privacy notice for public visitors: no public account, local preferences, and on-site CryptoGuard Search results.",
+    "tags": ["privacy", "public", "local storage", "preferences", "visitor"],
+    "href": "./privacy-public.html"
+  },
+  {
+    "title": "Owner privacy notice",
+    "summary": "Separate CryptoGuard.guz notice for the main owner or operator, kept apart from the public visitor notice.",
+    "tags": ["privacy", "owner", "operator", "project"],
+    "href": "./privacy-owner.html"
+  },
+  {
+    "title": "Privacy center",
+    "summary": "Choose the public visitor notice or the owner notice. Original CryptoGuard wording, not copied from another brand.",
+    "tags": ["privacy", "center", "public", "owner"],
+    "href": "./privacy.html"
   },
   {
     "title": "Public settings",

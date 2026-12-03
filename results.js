@@ -276,15 +276,18 @@ async function loadDuckDuckGoInternet(query) {
       source: data.AbstractSource ? ('Open internet · ' + data.AbstractSource) : 'Open internet'
     });
   }
+  const qTerms = query.toLowerCase().split(/\s+/).filter((t) => t.length > 2);
   const related = flattenDdgTopics(data.RelatedTopics || [], []).filter((topic) => topic && topic.FirstURL && !isDdgCategoryUrl(topic.FirstURL)).slice(0, 8);
   const enriched = await Promise.all(related.map(async (topic) => {
     const linkMatch = String(topic.Result || '').match(/>([^<]+)</);
     const title = (linkMatch && linkMatch[1]) || decodeURIComponent(String((topic.FirstURL || '').split('/').pop() || '')).replace(/_/g, ' ') || '';
     if (!title) return null;
-    const wiki = await wikipediaSummary(title);
-    if (wiki) return wiki;
     let summary = String(topic.Text || '');
     if (summary.toLowerCase().startsWith(title.toLowerCase())) summary = summary.slice(title.length).trim();
+    const hay = `${title} ${summary}`.toLowerCase();
+    if (qTerms.length && !qTerms.some((term) => hay.includes(term))) return null;
+    const wiki = await wikipediaSummary(title);
+    if (wiki) return wiki;
     const href = openInternetHref(topic.FirstURL, title);
     if (!href) return null;
     return {

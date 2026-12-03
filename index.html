@@ -3,17 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="CryptoGuard.guz — free unlimited web search and CryptoGuard AI on the search bar, with no account required.">
+<meta name="description" content="CryptoGuard.guz — an independent CryptoGuard Search homepage with its own logo, free CryptoGuard AI, and no account required.">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#e7f7ff">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; form-action https://duckduckgo.com https://duck.ai; base-uri 'none'; object-src 'none'">
-<title>CryptoGuard.guz — Search with clarity</title>
+<title>CryptoGuard.guz — Independent search homepage</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="logo.svg">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body id="top">
 <header class="topbar">
   <a class="brand" href="#top" aria-label="CryptoGuard.guz home">
-    <span class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.8 20 6v5.4c0 5-3.4 8.2-8 10-4.6-1.8-8-5-8-10V6l8-3.2Z" stroke="white" stroke-width="1.8" stroke-linejoin="round"/><path d="m8.4 12.2 2.3 2.3 5-5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <img class="mark" src="logo.svg" width="38" height="38" alt="">
     <span class="brand-text">CryptoGuard<span class="brand-suffix">.guz</span></span>
   </a>
   <nav class="nav" aria-label="Main navigation">
@@ -23,19 +25,22 @@
 </header>
 <main>
 <section class="hero">
-  <span class="eyebrow">● SEARCH WITH CLARITY</span>
+  <span class="eyebrow">● INDEPENDENT CRYPTOGUARD SEARCH</span>
   <h1>Explore the web.<br><span class="gradient">Stay more aware.</span></h1>
-  <p class="sub">A fresh place to search, discover crypto knowledge and explore online information.</p>
+  <p class="sub">CryptoGuard.guz is its own search homepage — original logo, CryptoGuard Search, and CryptoGuard AI — not a copy of another search brand.</p>
   <form class="searchbox" id="searchForm" role="search" action="https://duckduckgo.com/" method="get">
-    <span class="search-glyph" aria-hidden="true">⌕</span>
-    <input id="query" name="q" type="search" placeholder="Ask CryptoGuard AI or search" aria-label="Ask CryptoGuard AI or search the web" required>
+    <span class="search-brand" aria-hidden="true">
+      <img src="logo.svg" width="34" height="34" alt="">
+      <span class="search-product">CryptoGuard Search</span>
+    </span>
+    <input id="query" name="q" type="search" placeholder="Search with CryptoGuard" aria-label="Search with CryptoGuard" required>
     <div class="search-actions">
       <button type="submit">Search</button>
       <button type="button" class="ask-ai" id="askAi" aria-label="CryptoGuard AI">CryptoGuard AI</button>
     </div>
   </form>
-  <p class="free-banner" id="free-unlimited"><strong>Free · Unlimited on this site</strong> No account, no paid plan, and no CryptoGuard.guz usage caps on Search or CryptoGuard AI.</p>
-  <p class="search-hint">CryptoGuard AI opens a free external AI assistant with your question. Search uses an external web partner. Neither follows you around other websites. Partner fair-use rules may still apply on their side.</p>
+  <p class="free-banner" id="free-unlimited"><strong>Free · Unlimited on this site</strong> No account, no paid plan, and no CryptoGuard.guz usage caps on CryptoGuard Search or CryptoGuard AI.</p>
+  <p class="search-hint">This page uses CryptoGuard’s own logo and search interface. Result pages still open through free external partners for now, because CryptoGuard does not host its own web index yet. Partners do not follow you after you leave this site beyond that handoff.</p>
   <div class="quick">
     <button type="button" data-query="crypto security basics">Crypto security</button>
     <button type="button" data-query="how to protect my privacy online">Online privacy</button>
@@ -45,7 +50,7 @@
 <section class="section" id="explore">
   <div class="section-head"><h2>Explore CryptoGuard.guz</h2><p>Useful starting points for search and privacy.</p></div>
   <div class="cards">
-    <article class="tile"><div class="tile-icon">⌕</div><h3>Web search</h3><p>Find information across the web through our current search integration.</p><a href="#searchForm" data-go="search">Start searching →</a></article>
+    <article class="tile"><div class="tile-icon tile-icon-logo"><img src="logo.svg" width="28" height="28" alt=""></div><h3>CryptoGuard Search</h3><p>Use the CryptoGuard Search bar with the CryptoGuard logo. Results still open through a free partner until an independent index is ready.</p><a href="#searchForm" data-go="search">Open CryptoGuard Search →</a></article>
     <article class="tile"><div class="tile-icon">▤</div><h3>Privacy Receipt</h3><p>See a plain-language explanation of what this demo stores and how local preferences work.</p><a href="#privacy-note">View privacy details →</a></article>
     <article class="tile"><div class="tile-icon" aria-hidden="true">✦</div><h3>CryptoGuard AI</h3><p>Free unlimited CryptoGuard AI from the search bar. Answers come from a free external AI partner — we do not run our own model.</p><a href="#searchForm" data-go="search">Use CryptoGuard AI →</a></article>
   </div>
@@ -57,7 +62,7 @@
 <section class="section" id="security">
   <div class="section-head"><h2>Security, stated plainly.</h2><p>What this homepage does today, and what it does not.</p></div>
   <div class="cards">
-    <article class="tile"><div class="tile-icon" aria-hidden="true">⌕</div><h3>Search leaves this page</h3><p>A search is sent to the external provider when you submit it. CryptoGuard.guz does not keep its own web index.</p></article>
+    <article class="tile"><div class="tile-icon tile-icon-logo"><img src="logo.svg" width="28" height="28" alt=""></div><h3>Independent homepage, partner results</h3><p>The logo and CryptoGuard Search interface are original. Result pages still open through an external partner because this site does not keep its own web index yet.</p></article>
     <article class="tile"><div class="tile-icon" aria-hidden="true">✦</div><h3>CryptoGuard AI is free here</h3><p>CryptoGuard AI opens a free external AI assistant. This site adds no paywall and no usage cap. It does not watch other sites afterward.</p></article>
     <article class="tile"><div class="tile-icon" aria-hidden="true">◎</div><h3>Preferences stay local</h3><p>There is no account. Saved settings live in this browser only when “Remember settings on this device” is on.</p></article>
     <article class="tile"><div class="tile-icon" aria-hidden="true">!</div><h3>Guardian tools are not here</h3><p>Threat detection, malware scanning, download quarantine, and wallet protection are not part of this website.</p></article>
@@ -66,10 +71,11 @@
 <section class="section" id="about">
   <div class="section-head"><h2>About CryptoGuard.guz</h2><p>An independent public demo for a clearer search starting point.</p></div>
   <div class="about-panel">
-    <p>CryptoGuard.guz is a free public website for searching the web with CryptoGuard AI on the search bar, plain-language privacy notes, and local preferences. It is not a finished security product and it does not claim Guardian protection is active.</p>
+    <p>CryptoGuard.guz is an independent free public homepage with its own logo, CryptoGuard Search, and CryptoGuard AI. It is not affiliated with Google or other search brands. It is not a finished security product and it does not claim Guardian protection is active.</p>
     <ul>
-      <li>Search and CryptoGuard AI are free and unlimited on this site, with no account required.</li>
-      <li>Answers still come from external partners today; partner fair-use rules may apply on their side.</li>
+      <li>Original CryptoGuard logo and search branding appear on this page and in the browser tab.</li>
+      <li>CryptoGuard Search and CryptoGuard AI are free and unlimited on this site, with no account required.</li>
+      <li>Result and AI answers still open through external partners today; partner fair-use rules may apply on their side.</li>
       <li>Topic chips open results right away, instead of only filling the box.</li>
       <li>Public settings stay in this browser when you choose to remember them.</li>
       <li>There is no paid tier, no backend billing, and no live market data on this page.</li>
@@ -77,7 +83,7 @@
   </div>
 </section>
 </main>
-<footer><span>© 2026 CryptoGuard.guz. Independent project.</span><span>Original CryptoGuard design · Public demo</span></footer>
+<footer><span>© 2026 CryptoGuard.guz. Independent project.</span><span>Original CryptoGuard logo &amp; design · Public demo</span></footer>
 
 <dialog id="settingsDialog" aria-labelledby="settingsTitle">
   <div class="panel-head"><div><h2 id="settingsTitle">Public settings</h2><small class="panel-sub">Make CryptoGuard feel right for you</small></div><button class="close" id="closeSettings" type="button" aria-label="Close settings">×</button></div>

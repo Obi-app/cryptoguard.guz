@@ -27,6 +27,7 @@ Open `index.html` in a modern browser to preview, or run `npm start` for the loc
 - CryptoGuard Search and **CryptoGuard AI** on the search bar, Explore cards, Security, Software, and public settings
 - Free unlimited CryptoGuard Search and CryptoGuard AI on this site: no account, no paid plan, no CryptoGuard.guz usage caps
 - Public visitor privacy notice (`privacy-public.html`) on the public site
+- Legal center (`legal.html`) and terms of use (`terms.html`) for lawful public internet surfing — original wording, not legal advice
 - Direct destination checks on every search (`destination-check.js`): DNS + basic reachability from the browser — not malware scanning
 - Digital Truth Mirror (`mirror.html`): connects for DNS/reachability, then shows an educational checklist — not a live malware scan
 - Global Threat Weather™ (`threat-weather.html`): illustrative awareness board opened from the logo — concept preview, not live threat intelligence

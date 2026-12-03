@@ -11,6 +11,8 @@ allow=(
   results.html
   privacy.html
   privacy-public.html
+  legal.html
+  terms.html
   software.html
   mirror.html
   threat-weather.html

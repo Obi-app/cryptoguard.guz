@@ -6,6 +6,8 @@
 - Product page: https://obi-app.github.io/cryptoguard.guz/software.html
 - Search: https://obi-app.github.io/cryptoguard.guz/results.html
 - Privacy: https://obi-app.github.io/cryptoguard.guz/privacy.html
+- Legal: https://obi-app.github.io/cryptoguard.guz/legal.html
+- Terms: https://obi-app.github.io/cryptoguard.guz/terms.html
 - Digital Truth Mirror: https://obi-app.github.io/cryptoguard.guz/mirror.html
 - Global Threat Weather: https://obi-app.github.io/cryptoguard.guz/threat-weather.html
 
@@ -23,4 +25,5 @@ Not affiliated with Google or other search brands.
 Not a Google-scale crawler of the entire internet.
 Does not run a private large language model.
 Guardian threat detection, malware scanning, and wallet protection are not included.
+Public terms require lawful use only. Third-party destinations have their own rules. Legal pages are not legal advice.
 Build files (server.js, package.json, README) and owner-only notes are not published on the public website.

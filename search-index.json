@@ -24,6 +24,18 @@
     "href": "./privacy.html"
   },
   {
+    "title": "Legal center",
+    "summary": "Terms and privacy for lawful public search and surfing with CryptoGuard.guz. Not legal advice.",
+    "tags": ["legal", "terms", "lawful", "surfing", "public"],
+    "href": "./legal.html"
+  },
+  {
+    "title": "Terms of use",
+    "summary": "CryptoGuard.guz terms: lawful use only, third-party destinations, destination-check limits, and as-is software.",
+    "tags": ["terms", "legal", "lawful use", "internet", "disclaimer"],
+    "href": "./terms.html"
+  },
+  {
     "title": "Public settings",
     "summary": "Adjust appearance, Safe Search preference, CryptoGuard AI topic chips, region, language preference, larger text, and reduced motion without signing in.",
     "tags": ["settings", "theme", "dark mode", "accessibility", "region"],

@@ -192,11 +192,21 @@ function passesSafeSearch(item) {
   return !SAFE_BLOCK.test(blob);
 }
 
-/** Prefer a direct open-internet URL; map DuckDuckGo topic pages to Wikipedia when possible. */
+function isDdgCategoryUrl(url) {
+  try {
+    const u = new URL(url);
+    return /(^|\.)duckduckgo\.com$/i.test(u.hostname) && /^\/c\//i.test(u.pathname);
+  } catch (e) {
+    return false;
+  }
+}
+
+/** Prefer a direct open-internet URL; map DuckDuckGo article pages to Wikipedia when possible. */
 function openInternetHref(url, title) {
   if (!url && title) return 'https://en.wikipedia.org/wiki/' + encodeURIComponent(title);
   try {
     const u = new URL(url);
+    if (isDdgCategoryUrl(url)) return '';
     if (/(^|\.)duckduckgo\.com$/i.test(u.hostname) && u.pathname.length > 1) {
       const slug = decodeURIComponent(u.pathname.replace(/^\//, '')).replace(/_/g, ' ');
       return 'https://en.wikipedia.org/wiki/' + encodeURIComponent(slug);
@@ -205,6 +215,10 @@ function openInternetHref(url, title) {
   } catch (e) {
     return title ? 'https://en.wikipedia.org/wiki/' + encodeURIComponent(title) : url;
   }
+}
+
+function cleanSummary(text) {
+  return String(text || '').replace(/^[\s–—\-·•]+/, '').trim();
 }
 
 function flattenDdgTopics(topics, out) {
@@ -257,24 +271,30 @@ async function loadDuckDuckGoInternet(query) {
   if (data.AbstractText) {
     items.push({
       title: data.Heading || query,
-      summary: data.AbstractText,
+      summary: cleanSummary(data.AbstractText),
       href: data.AbstractURL || openInternetHref('', data.Heading || query),
       source: data.AbstractSource ? ('Open internet · ' + data.AbstractSource) : 'Open internet'
     });
   }
-  flattenDdgTopics(data.RelatedTopics || [], []).slice(0, 8).forEach((topic) => {
+  const related = flattenDdgTopics(data.RelatedTopics || [], []).filter((topic) => topic && topic.FirstURL && !isDdgCategoryUrl(topic.FirstURL)).slice(0, 8);
+  const enriched = await Promise.all(related.map(async (topic) => {
     const linkMatch = String(topic.Result || '').match(/>([^<]+)</);
-    const title = (linkMatch && linkMatch[1]) || decodeURIComponent(String((topic.FirstURL || '').split('/').pop() || '')).replace(/_/g, ' ') || query;
+    const title = (linkMatch && linkMatch[1]) || decodeURIComponent(String((topic.FirstURL || '').split('/').pop() || '')).replace(/_/g, ' ') || '';
+    if (!title) return null;
+    const wiki = await wikipediaSummary(title);
+    if (wiki) return wiki;
     let summary = String(topic.Text || '');
     if (summary.toLowerCase().startsWith(title.toLowerCase())) summary = summary.slice(title.length).trim();
-    items.push({
+    const href = openInternetHref(topic.FirstURL, title);
+    if (!href) return null;
+    return {
       title,
-      summary: summary || 'Related open internet topic.',
-      href: openInternetHref(topic.FirstURL, title),
+      summary: cleanSummary(summary) || 'Related open internet topic.',
+      href,
       source: 'Open internet'
-    });
-  });
-  return items;
+    };
+  }));
+  return items.concat(enriched.filter(Boolean));
 }
 
 async function loadOpenInternet(query) {
@@ -282,7 +302,8 @@ async function loadOpenInternet(query) {
     loadWikipediaInternet(query).catch(() => []),
     loadDuckDuckGoInternet(query).catch(() => [])
   ]);
-  return dedupeItems([...ddg, ...wiki]).filter(passesSafeSearch).slice(0, 10);
+  // Wikipedia fulltext first, then Instant Answer / related topics that resolve cleanly.
+  return dedupeItems([...wiki, ...ddg]).filter(passesSafeSearch).slice(0, 10);
 }
 
 function buildAiSummary(own, web, query) {

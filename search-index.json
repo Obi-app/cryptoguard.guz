@@ -1,0 +1,74 @@
+[
+  {
+    "title": "CryptoGuard Search",
+    "summary": "CryptoGuard.guz is an independent search homepage with its own logo and CryptoGuard Search bar. Results stay on this site.",
+    "tags": ["cryptoguard", "search", "homepage", "independent"],
+    "href": "./"
+  },
+  {
+    "title": "CryptoGuard AI",
+    "summary": "CryptoGuard AI is available from the search bar for free on this site, with no CryptoGuard.guz account or usage caps.",
+    "tags": ["ai", "cryptoguard ai", "assistant", "free"],
+    "href": "./#searchForm"
+  },
+  {
+    "title": "Privacy Receipt",
+    "summary": "This demo does not create an account. Preferences can stay in your browser with local storage when you choose to remember them.",
+    "tags": ["privacy", "receipt", "local storage", "preferences", "account"],
+    "href": "./#privacy-note"
+  },
+  {
+    "title": "Public settings",
+    "summary": "Adjust appearance, Safe Search preference, CryptoGuard AI topic chips, region, language preference, larger text, and reduced motion without signing in.",
+    "tags": ["settings", "theme", "dark mode", "accessibility", "region"],
+    "href": "./#explore"
+  },
+  {
+    "title": "Security, stated plainly",
+    "summary": "What this homepage does today: partner-free CryptoGuard Search results on this site, local preferences, and no Guardian threat tools yet.",
+    "tags": ["security", "guardian", "malware", "wallet", "limits"],
+    "href": "./#security"
+  },
+  {
+    "title": "About CryptoGuard.guz",
+    "summary": "An independent free public demo with original CryptoGuard branding. Not affiliated with Google or other search brands.",
+    "tags": ["about", "independent", "demo", "brand"],
+    "href": "./#about"
+  },
+  {
+    "title": "Crypto security basics",
+    "summary": "Start with strong unique passwords, enable multi-factor authentication, keep software updated, and never share seed phrases or private keys.",
+    "tags": ["crypto", "security", "password", "mfa", "seed phrase", "wallet"],
+    "href": "./results.html?q=crypto%20security%20basics"
+  },
+  {
+    "title": "Online privacy habits",
+    "summary": "Limit tracking where you can, review app permissions, prefer HTTPS sites, and be careful with links and downloads from unknown senders.",
+    "tags": ["privacy", "tracking", "https", "permissions", "phishing"],
+    "href": "./results.html?q=online%20privacy"
+  },
+  {
+    "title": "Phishing awareness",
+    "summary": "Phishing tries to trick you into sharing secrets. Check the real address, do not rush urgent requests, and never enter wallet recovery phrases into a website.",
+    "tags": ["phishing", "scam", "email", "social engineering"],
+    "href": "./results.html?q=phishing"
+  },
+  {
+    "title": "Blockchain learning for beginners",
+    "summary": "A blockchain is a shared ledger of transactions. Learn the basics before moving money, and treat every recovery phrase as permanent secret access.",
+    "tags": ["blockchain", "learning", "beginner", "ledger", "education"],
+    "href": "./results.html?q=blockchain%20basics"
+  },
+  {
+    "title": "Safe Search preference",
+    "summary": "Safe Search is a preference stored on this device for how CryptoGuard Search presents open-web references when available.",
+    "tags": ["safe search", "filter", "family", "settings"],
+    "href": "./#explore"
+  },
+  {
+    "title": "Free unlimited on this site",
+    "summary": "CryptoGuard.guz does not require an account, paid plan, or usage caps for CryptoGuard Search or CryptoGuard AI on this homepage.",
+    "tags": ["free", "unlimited", "pricing", "account"],
+    "href": "./#free-unlimited"
+  }
+]

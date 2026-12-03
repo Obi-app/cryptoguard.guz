@@ -16,8 +16,9 @@ Open `index.html` in a modern browser to preview, or run `npm start` for the loc
 - No sign-in required for public preferences
 
 ## Important demo limitations
-- The homepage, logo, and CryptoGuard Search interface are original and independent. Result pages are still routed to DuckDuckGo for now; this is not yet a CryptoGuard-hosted web index.
-- CryptoGuard AI opens Duck.ai (a free external AI assistant) with your question. CryptoGuard.guz does not run its own AI model, does not meter usage on this site, and cannot follow people around other websites after they leave this page. The external partner may still apply its own fair-use rules.
+- CryptoGuard Search keeps results on CryptoGuard.guz (`results.html`) using a CryptoGuard content index plus open Wikipedia references. This is not a full web crawler or Google-scale index.
+- CryptoGuard AI answers on the same CryptoGuard results page from that index and open references. CryptoGuard.guz does not run a private large language model and does not meter usage on this site.
+- Safe Search is a stored preference for future ranking controls; open-reference availability still depends on Wikipedia.
 - Safe Search is passed as a request parameter to the web search provider; provider behavior may vary.
 - Preferences are stored in browser local storage only when enabled.
 - Language selection is a preference only; full translations are not implemented.

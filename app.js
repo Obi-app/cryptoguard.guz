@@ -117,7 +117,7 @@ $('askAi').addEventListener('click', () => {
   const q = $('query').value.trim();
   if (!q) {
     $('query').focus();
-    toast('Type a question, then choose Ask AI.');
+    toast('Type a question, then choose CryptoGuard AI.');
     return;
   }
   runAiHelp(q);

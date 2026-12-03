@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="CryptoGuard.guz — a clear, privacy-minded place to search the web, with optional AI help from an external partner.">
+<meta name="description" content="CryptoGuard.guz — free unlimited web search and CryptoGuard AI on the search bar, with no account required.">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#e7f7ff">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; form-action https://duckduckgo.com https://duck.ai; base-uri 'none'; object-src 'none'">
@@ -28,13 +28,14 @@
   <p class="sub">A fresh place to search, discover crypto knowledge and explore online information.</p>
   <form class="searchbox" id="searchForm" role="search" action="https://duckduckgo.com/" method="get">
     <span class="search-glyph" aria-hidden="true">⌕</span>
-    <input id="query" name="q" type="search" placeholder="Search the web with CryptoGuard.guz" aria-label="Search the web" required>
+    <input id="query" name="q" type="search" placeholder="Ask CryptoGuard AI or search" aria-label="Ask CryptoGuard AI or search the web" required>
     <div class="search-actions">
       <button type="submit">Search</button>
-      <button type="button" class="ask-ai" id="askAi">Ask AI</button>
+      <button type="button" class="ask-ai" id="askAi" aria-label="CryptoGuard AI">CryptoGuard AI</button>
     </div>
   </form>
-  <p class="search-hint">Web search and Ask AI both use external partners. Ask AI opens an AI assistant for your question; it does not follow you around other websites.</p>
+  <p class="free-banner" id="free-unlimited"><strong>Free · Unlimited on this site</strong> No account, no paid plan, and no CryptoGuard.guz usage caps on Search or CryptoGuard AI.</p>
+  <p class="search-hint">CryptoGuard AI opens a free external AI assistant with your question. Search uses an external web partner. Neither follows you around other websites. Partner fair-use rules may still apply on their side.</p>
   <div class="quick">
     <button type="button" data-query="crypto security basics">Crypto security</button>
     <button type="button" data-query="how to protect my privacy online">Online privacy</button>
@@ -46,18 +47,18 @@
   <div class="cards">
     <article class="tile"><div class="tile-icon">⌕</div><h3>Web search</h3><p>Find information across the web through our current search integration.</p><a href="#searchForm" data-go="search">Start searching →</a></article>
     <article class="tile"><div class="tile-icon">▤</div><h3>Privacy Receipt</h3><p>See a plain-language explanation of what this demo stores and how local preferences work.</p><a href="#privacy-note">View privacy details →</a></article>
-    <article class="tile"><div class="tile-icon" aria-hidden="true">✦</div><h3>Ask AI</h3><p>Open an external AI helper with your question. CryptoGuard.guz does not run its own AI model.</p><a href="#searchForm" data-go="search">Ask from the search bar →</a></article>
+    <article class="tile"><div class="tile-icon" aria-hidden="true">✦</div><h3>CryptoGuard AI</h3><p>Free unlimited CryptoGuard AI from the search bar. Answers come from a free external AI partner — we do not run our own model.</p><a href="#searchForm" data-go="search">Use CryptoGuard AI →</a></article>
   </div>
   <div class="info-strip"><div><h3>Settings that belong to you</h3><p>Adjust appearance, search preferences, language and accessibility without creating an account.</p></div><button class="outline" type="button" id="openSettings2">Open public settings</button></div>
   <div class="privacy-note">
-    <p id="privacy-note"><strong>Privacy Receipt:</strong> This demo does not create an account. If you enable “Remember settings on this device,” preferences are stored in this browser using local storage. Search and Ask AI questions are sent to the external partners when you use those buttons.</p>
+    <p id="privacy-note"><strong>Privacy Receipt:</strong> This demo does not create an account and does not meter Search or CryptoGuard AI. If you enable “Remember settings on this device,” preferences are stored in this browser using local storage. Questions are sent to the external partners when you use those buttons.</p>
   </div>
 </section>
 <section class="section" id="security">
   <div class="section-head"><h2>Security, stated plainly.</h2><p>What this homepage does today, and what it does not.</p></div>
   <div class="cards">
     <article class="tile"><div class="tile-icon" aria-hidden="true">⌕</div><h3>Search leaves this page</h3><p>A search is sent to the external provider when you submit it. CryptoGuard.guz does not keep its own web index.</p></article>
-    <article class="tile"><div class="tile-icon" aria-hidden="true">✦</div><h3>AI help is external</h3><p>Ask AI opens an outside AI assistant with your question. It does not watch other sites you visit afterward.</p></article>
+    <article class="tile"><div class="tile-icon" aria-hidden="true">✦</div><h3>CryptoGuard AI is free here</h3><p>CryptoGuard AI opens a free external AI assistant. This site adds no paywall and no usage cap. It does not watch other sites afterward.</p></article>
     <article class="tile"><div class="tile-icon" aria-hidden="true">◎</div><h3>Preferences stay local</h3><p>There is no account. Saved settings live in this browser only when “Remember settings on this device” is on.</p></article>
     <article class="tile"><div class="tile-icon" aria-hidden="true">!</div><h3>Guardian tools are not here</h3><p>Threat detection, malware scanning, download quarantine, and wallet protection are not part of this website.</p></article>
   </div>
@@ -65,12 +66,13 @@
 <section class="section" id="about">
   <div class="section-head"><h2>About CryptoGuard.guz</h2><p>An independent public demo for a clearer search starting point.</p></div>
   <div class="about-panel">
-    <p>CryptoGuard.guz is a small public website for searching the web with plain-language privacy notes and local preferences. It is not a finished security product and it does not claim Guardian protection is active.</p>
+    <p>CryptoGuard.guz is a free public website for searching the web with CryptoGuard AI on the search bar, plain-language privacy notes, and local preferences. It is not a finished security product and it does not claim Guardian protection is active.</p>
     <ul>
-      <li>Search and Ask AI are routed to external partners today.</li>
+      <li>Search and CryptoGuard AI are free and unlimited on this site, with no account required.</li>
+      <li>Answers still come from external partners today; partner fair-use rules may apply on their side.</li>
       <li>Topic chips open results right away, instead of only filling the box.</li>
       <li>Public settings stay in this browser when you choose to remember them.</li>
-      <li>There are no accounts, no backend, and no live market data on this page.</li>
+      <li>There is no paid tier, no backend billing, and no live market data on this page.</li>
     </ul>
   </div>
 </section>
@@ -82,7 +84,7 @@
   <div class="panel-body">
     <div class="setting"><div><strong>Appearance</strong><small>Choose the look of this page</small></div><select id="theme"><option value="system">Use device setting</option><option value="light">Light</option><option value="dark">Dark</option></select></div>
     <div class="setting"><div><strong>Safe Search</strong><small>Request filtered results from the search provider</small></div><input class="switch" type="checkbox" id="safeSearch" checked aria-label="Safe Search"></div>
-    <div class="setting"><div><strong>Topic chips use Ask AI</strong><small>When on, topic chips open the external AI helper; when off, they open web search</small></div><input class="switch" type="checkbox" id="aiHelp" checked aria-label="Topic chips use Ask AI"></div>
+    <div class="setting"><div><strong>Topic chips use CryptoGuard AI</strong><small>When on, topic chips open CryptoGuard AI; when off, they open web search</small></div><input class="switch" type="checkbox" id="aiHelp" checked aria-label="Topic chips use CryptoGuard AI"></div>
     <div class="setting"><div><strong>Open results in a new tab</strong><small>Keep CryptoGuard.guz open while browsing</small></div><input class="switch" type="checkbox" id="newTab" checked aria-label="Open results in a new tab"></div>
     <div class="setting"><div><strong>Search region</strong><small>Preferred region for search results</small></div><select id="region"><option value="">Automatic</option><option value="us-en">United States</option><option value="uk-en">United Kingdom</option><option value="ca-en">Canada</option><option value="au-en">Australia</option><option value="jp-jp">Japan</option></select></div>
     <div class="setting"><div><strong>Interface language</strong><small>Preference only; translations are not yet enabled</small></div><select id="language"><option value="en">English</option><option value="ja">日本語</option><option value="es">Español</option><option value="fr">Français</option></select></div>

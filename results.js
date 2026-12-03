@@ -128,6 +128,8 @@ function renderCards(target, items, emptyText, terms, showSuggest) {
     if (/^https?:/i.test(item.href)) {
       link.rel = 'noopener noreferrer';
       link.classList.add('open-internet-link');
+      // Open destinations directly (Google-style) — destination checks already run on search.
+      link.target = '_blank';
     }
     h3.appendChild(link);
     const p = document.createElement('p');
@@ -165,6 +167,19 @@ async function attachDestinationBadges(cards) {
   }));
 }
 
+function stayOnResults() {
+  return new URLSearchParams(location.search).get('stay') === '1';
+}
+
+function scheduleHomepageRedirect(homeUrl, delayMs) {
+  if (!homeUrl || stayOnResults()) return null;
+  const reduced = document.body.classList.contains('reduced-motion');
+  const wait = reduced ? 400 : (delayMs || 1200);
+  return setTimeout(() => {
+    location.assign(homeUrl);
+  }, wait);
+}
+
 async function runDirectDestinationCheck(query) {
   const section = $('destSection');
   const reportBox = $('destReport');
@@ -175,11 +190,29 @@ async function runDirectDestinationCheck(query) {
     reportBox.innerHTML = '';
     return null;
   }
+  let homeUrl = '';
+  try {
+    homeUrl = api.homepageUrl(query);
+  } catch (err) {
+    homeUrl = '';
+  }
   section.hidden = false;
   reportBox.hidden = false;
-  reportBox.innerHTML = '<h2 id="destHeading">Destination check</h2><p class="dest-summary">Connecting to the destination for DNS and basic reachability…</p>';
+  reportBox.innerHTML = '<h2 id="destHeading">Destination check</h2><p class="dest-summary">Connecting to the destination for DNS and basic reachability…</p>' +
+    (homeUrl ? '<p class="dest-redirect-note">After the check, CryptoGuard opens the site homepage like a direct web search.</p>' : '');
   const report = await api.checkDestination(query);
-  api.renderReport(reportBox, report, 'Destination check (direct)');
+  const hardWarn = !!(report && report.signals && report.signals.some((s) => s.level === 'warn'));
+  const autoGo = !!(homeUrl && !hardWarn && !stayOnResults());
+  api.renderReport(reportBox, report, 'Destination check (direct)', {
+    homeUrl: homeUrl || report.href,
+    goLabel: 'Go to homepage →',
+    redirectNote: autoGo
+      ? 'Opening the homepage now… (add &stay=1 to the URL to keep results on CryptoGuard.guz)'
+      : (hardWarn
+        ? 'Warnings found — review them, then use Go to homepage when you are ready.'
+        : (stayOnResults() ? 'Staying on CryptoGuard results (stay=1).' : ''))
+  });
+  if (autoGo) scheduleHomepageRedirect(homeUrl, 1200);
   return report;
 }
 

@@ -178,4 +178,7 @@ function attachTruthMirrorLinkGuard(root) {
 
 applyThemeFromPrefs();
 initMirrorPage();
-if (document.body.classList.contains('results-page')) attachTruthMirrorLinkGuard(document);
+// Results open destinations directly (Google-style). Truth Mirror stays available from its own page/nav.
+if (document.body.classList.contains('results-page') && new URLSearchParams(location.search).get('mirror') === '1') {
+  attachTruthMirrorLinkGuard(document);
+}

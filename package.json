@@ -4,7 +4,10 @@
   "private": true,
   "description": "CryptoGuard.guz — public free search software with CryptoGuard Search and CryptoGuard AI",
   "homepage": "https://obi-app.github.io/cryptoguard.guz/",
-  "scripts": { "start": "node server.js" },
+  "scripts": {
+    "start": "node server.js",
+    "build:public": "bash scripts/build-public-site.sh"
+  },
   "keywords": [
     "cryptoguard",
     "search",

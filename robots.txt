@@ -1,4 +1,13 @@
 User-agent: *
 Allow: /
 
+# Build / owner materials are not published on this website.
+Disallow: /server.js
+Disallow: /package.json
+Disallow: /README.md
+Disallow: /privacy-owner.html
+Disallow: /owner/
+Disallow: /scripts/
+Disallow: /.github/
+
 Sitemap: https://obi-app.github.io/cryptoguard.guz/sitemap.xml

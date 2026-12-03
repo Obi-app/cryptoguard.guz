@@ -16,3 +16,4 @@ Not affiliated with Google or other search brands.
 Not a Google-scale crawler.
 Does not run a private large language model.
 Guardian threat detection, malware scanning, and wallet protection are not included.
+Build files (server.js, package.json, README) and owner-only notes are not published on the public website.

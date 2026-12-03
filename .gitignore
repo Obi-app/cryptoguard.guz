@@ -1,6 +1,15 @@
 node_modules/
+_site/
 .env
 .env.*
 !.env.example
+*.pem
+*.key
+id_rsa
+id_ed25519
+secrets.json
+credentials.json
 .DS_Store
 npm-debug.log*
+.vscode/
+.idea/

@@ -10,10 +10,11 @@
 ## What it is
 CryptoGuard.guz is independent public software with CryptoGuard Search and CryptoGuard AI.
 No account is required. CryptoGuard Search and CryptoGuard AI are free and unlimited on this site.
+The public site is on the open internet. Search keeps results on CryptoGuard.guz and looks up open-internet references from public sources.
 
 ## What it is not
 Not affiliated with Google or other search brands.
-Not a Google-scale crawler.
+Not a Google-scale crawler of the entire internet.
 Does not run a private large language model.
 Guardian threat detection, malware scanning, and wallet protection are not included.
 Build files (server.js, package.json, README) and owner-only notes are not published on the public website.

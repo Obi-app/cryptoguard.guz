@@ -159,6 +159,20 @@ async function loadOwnIndex(query) {
     }));
 }
 
+function stripHtml(html) {
+  return String(html || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+function dedupeItems(items) {
+  const seen = new Set();
+  return items.filter((item) => {
+    const key = (item.href || item.title || '').toLowerCase();
+    if (!key || seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
 async function wikipediaSummary(title) {
   const url = 'https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(title);
   const res = await fetch(url);
@@ -166,9 +180,9 @@ async function wikipediaSummary(title) {
   const data = await res.json();
   return {
     title: data.title || title,
-    summary: data.extract || 'Open reference from Wikipedia.',
+    summary: data.extract || 'Open internet reference from Wikipedia.',
     href: (data.content_urls && data.content_urls.desktop && data.content_urls.desktop.page) || ('https://en.wikipedia.org/wiki/' + encodeURIComponent(title)),
-    source: 'Open-web reference'
+    source: 'Open internet · Wikipedia'
   };
 }
 
@@ -178,22 +192,121 @@ function passesSafeSearch(item) {
   return !SAFE_BLOCK.test(blob);
 }
 
-async function loadOpenWeb(query) {
+function isDdgCategoryUrl(url) {
+  try {
+    const u = new URL(url);
+    return /(^|\.)duckduckgo\.com$/i.test(u.hostname) && /^\/c\//i.test(u.pathname);
+  } catch (e) {
+    return false;
+  }
+}
+
+/** Prefer a direct open-internet URL; map DuckDuckGo article pages to Wikipedia when possible. */
+function openInternetHref(url, title) {
+  if (!url && title) return 'https://en.wikipedia.org/wiki/' + encodeURIComponent(title);
+  try {
+    const u = new URL(url);
+    if (isDdgCategoryUrl(url)) return '';
+    if (/(^|\.)duckduckgo\.com$/i.test(u.hostname) && u.pathname.length > 1) {
+      const slug = decodeURIComponent(u.pathname.replace(/^\//, '')).replace(/_/g, ' ');
+      return 'https://en.wikipedia.org/wiki/' + encodeURIComponent(slug);
+    }
+    return url;
+  } catch (e) {
+    return title ? 'https://en.wikipedia.org/wiki/' + encodeURIComponent(title) : url;
+  }
+}
+
+function cleanSummary(text) {
+  return String(text || '').replace(/^[\s–—\-·•]+/, '').trim();
+}
+
+function flattenDdgTopics(topics, out) {
+  (topics || []).forEach((topic) => {
+    if (topic && topic.Topics) flattenDdgTopics(topic.Topics, out);
+    else if (topic) out.push(topic);
+  });
+  return out;
+}
+
+async function loadWikipediaInternet(query) {
   const url = 'https://en.wikipedia.org/w/api.php?' + new URLSearchParams({
-    action: 'opensearch',
-    search: query,
-    limit: '8',
-    namespace: '0',
+    action: 'query',
+    list: 'search',
+    srsearch: query,
+    srlimit: '8',
+    srprop: 'snippet',
     format: 'json',
     origin: '*'
   }).toString();
   const res = await fetch(url);
-  if (!res.ok) throw new Error('Open-web lookup failed');
+  if (!res.ok) throw new Error('Wikipedia lookup failed');
   const data = await res.json();
-  const titles = data[1] || [];
-  const summaries = await Promise.all(titles.slice(0, 8).map((title) => wikipediaSummary(title)));
-  const cleaned = summaries.filter(Boolean).filter(passesSafeSearch).slice(0, 6);
-  return cleaned;
+  const hits = (data.query && data.query.search) || [];
+  const summaries = await Promise.all(hits.slice(0, 8).map(async (hit) => {
+    const rich = await wikipediaSummary(hit.title);
+    if (rich) return rich;
+    return {
+      title: hit.title,
+      summary: stripHtml(hit.snippet) || 'Open internet reference from Wikipedia.',
+      href: 'https://en.wikipedia.org/wiki/' + encodeURIComponent(hit.title),
+      source: 'Open internet · Wikipedia'
+    };
+  }));
+  return summaries.filter(Boolean);
+}
+
+async function loadDuckDuckGoInternet(query) {
+  const url = 'https://api.duckduckgo.com/?' + new URLSearchParams({
+    q: query,
+    format: 'json',
+    no_redirect: '1',
+    no_html: '1',
+    skip_disambig: '1'
+  }).toString();
+  const res = await fetch(url);
+  if (!res.ok) throw new Error('Open internet lookup failed');
+  const data = await res.json();
+  const items = [];
+  if (data.AbstractText) {
+    items.push({
+      title: data.Heading || query,
+      summary: cleanSummary(data.AbstractText),
+      href: data.AbstractURL || openInternetHref('', data.Heading || query),
+      source: data.AbstractSource ? ('Open internet · ' + data.AbstractSource) : 'Open internet'
+    });
+  }
+  const qTerms = query.toLowerCase().split(/\s+/).filter((t) => t.length > 2);
+  const related = flattenDdgTopics(data.RelatedTopics || [], []).filter((topic) => topic && topic.FirstURL && !isDdgCategoryUrl(topic.FirstURL)).slice(0, 8);
+  const enriched = await Promise.all(related.map(async (topic) => {
+    const linkMatch = String(topic.Result || '').match(/>([^<]+)</);
+    const title = (linkMatch && linkMatch[1]) || decodeURIComponent(String((topic.FirstURL || '').split('/').pop() || '')).replace(/_/g, ' ') || '';
+    if (!title) return null;
+    let summary = String(topic.Text || '');
+    if (summary.toLowerCase().startsWith(title.toLowerCase())) summary = summary.slice(title.length).trim();
+    const hay = `${title} ${summary}`.toLowerCase();
+    if (qTerms.length && !qTerms.some((term) => hay.includes(term))) return null;
+    const wiki = await wikipediaSummary(title);
+    if (wiki) return wiki;
+    const href = openInternetHref(topic.FirstURL, title);
+    if (!href) return null;
+    return {
+      title,
+      summary: cleanSummary(summary) || 'Related open internet topic.',
+      href,
+      source: 'Open internet'
+    };
+  }));
+  return items.concat(enriched.filter(Boolean));
+}
+
+async function loadOpenInternet(query) {
+  const [wiki, ddg] = await Promise.all([
+    loadWikipediaInternet(query).catch(() => []),
+    loadDuckDuckGoInternet(query).catch(() => [])
+  ]);
+  // Wikipedia fulltext first, then Instant Answer / related topics that resolve cleanly.
+  return dedupeItems([...wiki, ...ddg]).filter(passesSafeSearch).slice(0, 10);
 }
 
 function buildAiSummary(own, web, query) {
@@ -202,12 +315,12 @@ function buildAiSummary(own, web, query) {
   if (web[0] && (!own[0] || web[0].summary !== own[0].summary)) bits.push(web[0].summary);
   const body = bits.length
     ? bits.join(' ')
-    : 'CryptoGuard AI could not find matching CryptoGuard index pages or open references for that question yet.';
+    : 'CryptoGuard AI could not find matching CryptoGuard index pages or open-internet references for that question yet.';
   return {
     title: 'CryptoGuard AI summary',
     summary: `On-site answer for “${query}”: ${body}`,
     href: (own[0] && own[0].href) || (web[0] && web[0].href) || './',
-    source: 'CryptoGuard AI · on-site (index + open references)'
+    source: 'CryptoGuard AI · on-site (index + open internet)'
   };
 }
 
@@ -223,25 +336,25 @@ async function runSearch(query) {
     status.textContent = 'Type a question in CryptoGuard Search.';
     if (safeNote) safeNote.hidden = true;
     renderCards(ownTarget, [], 'No CryptoGuard matches yet.', terms, true);
-    renderCards(webTarget, [], 'No open-web references yet.', terms, false);
+    renderCards(webTarget, [], 'No open-internet references yet.', terms, false);
     return;
   }
 
   document.title = (mode === 'ai' ? 'CryptoGuard AI' : 'CryptoGuard Search') + ' — ' + query;
   status.textContent = mode === 'ai'
     ? `CryptoGuard AI is preparing an on-site answer for “${query}”…`
-    : `Searching CryptoGuard and open references for “${query}”…`;
+    : `Searching CryptoGuard and the open internet for “${query}”…`;
 
   try {
     const [own, web] = await Promise.all([
       loadOwnIndex(query).catch(() => []),
-      loadOpenWeb(query).catch(() => [])
+      loadOpenInternet(query).catch(() => [])
     ]);
 
     if (safeNote) {
       safeNote.hidden = !prefs.safeSearch;
       safeNote.textContent = prefs.safeSearch
-        ? 'Safe Search preference is on: CryptoGuard hides open-web titles that match a small explicit-term list. This is not a full web Safe Search filter.'
+        ? 'Safe Search preference is on: CryptoGuard hides open-internet titles that match a small explicit-term list. This is not a full web Safe Search filter.'
         : '';
     }
 
@@ -251,17 +364,17 @@ async function runSearch(query) {
     } else {
       renderCards(ownTarget, own, 'No matching pages in the CryptoGuard index for this query.', terms, !own.length && !web.length);
     }
-    renderCards(webTarget, web, 'No open-web references found for this query.', terms, false);
+    renderCards(webTarget, web, 'No open-internet references found for this query.', terms, false);
 
     const ownCount = mode === 'ai' ? Math.min(own.length + 1, 7) : own.length;
     status.textContent = mode === 'ai'
-      ? `CryptoGuard AI answer for “${query}” · ${ownCount} CryptoGuard card${ownCount === 1 ? '' : 's'}, ${web.length} open reference${web.length === 1 ? '' : 's'}`
-      : `CryptoGuard Search results for “${query}” · ${own.length} on-site, ${web.length} open reference${web.length === 1 ? '' : 's'}`;
+      ? `CryptoGuard AI answer for “${query}” · ${ownCount} CryptoGuard card${ownCount === 1 ? '' : 's'}, ${web.length} open-internet reference${web.length === 1 ? '' : 's'}`
+      : `CryptoGuard Search results for “${query}” · ${own.length} on-site, ${web.length} open-internet reference${web.length === 1 ? '' : 's'}`;
   } catch (err) {
     status.textContent = 'CryptoGuard Search could not finish that lookup.';
     if (safeNote) safeNote.hidden = true;
     renderCards(ownTarget, [], 'No CryptoGuard matches yet.', terms, true);
-    renderCards(webTarget, [], 'Open-web references are unavailable right now.', terms, false);
+    renderCards(webTarget, [], 'Open-internet references are unavailable right now.', terms, false);
   }
 }
 

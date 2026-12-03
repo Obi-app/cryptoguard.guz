@@ -2,7 +2,7 @@
 
 Public search homepage: https://obi-app.github.io/cryptoguard.guz/
 
-GitHub Pages publishes the static site for free from `main`. The homepage sends web searches to Google; CryptoGuard does not operate its own web crawler or index. Google receives queries when visitors search.
+GitHub Pages publishes the static site for free from `main`. The homepage sends web searches to DuckDuckGo; CryptoGuard does not operate its own web crawler or index. DuckDuckGo receives the query when a visitor searches, including Safe Search and region preferences chosen on this page. Preferences stay in this browser only when “Remember settings on this device” is on.
 
 ## Security and maintenance
 

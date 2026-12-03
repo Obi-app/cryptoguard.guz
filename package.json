@@ -1,7 +1,15 @@
 {
-  "name": "cryptoguard-guz-homepage",
-  "version": "1.0.0",
+  "name": "cryptoguard-guz",
+  "version": "1.1.0",
   "private": true,
-  "description": "CryptoGuard.guz search homepage preview",
-  "scripts": { "start": "node server.js" }
+  "description": "CryptoGuard.guz — public free search software with CryptoGuard Search and CryptoGuard AI",
+  "homepage": "https://obi-app.github.io/cryptoguard.guz/",
+  "scripts": { "start": "node server.js" },
+  "keywords": [
+    "cryptoguard",
+    "search",
+    "public-software",
+    "free",
+    "privacy"
+  ]
 }

@@ -1,0 +1,18 @@
+# CryptoGuard.guz
+
+> Public free search software anyone can use on the internet.
+
+- Site: https://obi-app.github.io/cryptoguard.guz/
+- Product page: https://obi-app.github.io/cryptoguard.guz/software.html
+- Search: https://obi-app.github.io/cryptoguard.guz/results.html
+- Privacy: https://obi-app.github.io/cryptoguard.guz/privacy.html
+
+## What it is
+CryptoGuard.guz is independent public software with CryptoGuard Search and CryptoGuard AI.
+No account is required. CryptoGuard Search and CryptoGuard AI are free and unlimited on this site.
+
+## What it is not
+Not affiliated with Google or other search brands.
+Not a Google-scale crawler.
+Does not run a private large language model.
+Guardian threat detection, malware scanning, and wallet protection are not included.

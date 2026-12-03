@@ -126,7 +126,7 @@ function renderCards(target, items, emptyText, terms, showSuggest) {
     appendHighlighted(link, item.title, terms);
     if (/^https?:/i.test(item.href)) {
       link.rel = 'noopener noreferrer';
-      link.target = '_blank';
+      link.classList.add('open-internet-link');
     }
     h3.appendChild(link);
     const p = document.createElement('p');

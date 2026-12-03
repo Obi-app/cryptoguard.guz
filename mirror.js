@@ -1,6 +1,6 @@
 'use strict';
 
-const $ = (id) => document.getElementById(id);
+const mirrorEl = (id) => document.getElementById(id);
 
 const ACTION_LABELS = {
   account: 'create an account',
@@ -94,7 +94,7 @@ function buildMirrorHtml(host, action, continueUrl) {
 }
 
 function renderMirrorResult(host, action, continueUrl) {
-  const result = $('mirrorResult');
+  const result = mirrorEl('mirrorResult');
   if (!result) return;
   result.innerHTML = buildMirrorHtml(host, action, continueUrl);
   result.hidden = false;
@@ -114,7 +114,7 @@ function applyThemeFromPrefs() {
 }
 
 function initMirrorPage() {
-  const form = $('mirrorForm');
+  const form = mirrorEl('mirrorForm');
   if (!form) return;
 
   const params = new URLSearchParams(location.search);
@@ -122,13 +122,13 @@ function initMirrorPage() {
   const action = params.get('action') || suggestActionForUrl(site);
   const continueUrl = params.get('continue') || '';
 
-  if (site && $('mirrorSite')) $('mirrorSite').value = site;
-  if ($('mirrorAction') && ACTION_LABELS[action]) $('mirrorAction').value = action;
+  if (site && mirrorEl('mirrorSite')) mirrorEl('mirrorSite').value = site;
+  if (mirrorEl('mirrorAction') && ACTION_LABELS[action]) mirrorEl('mirrorAction').value = action;
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    const raw = $('mirrorSite').value.trim();
-    const chosen = $('mirrorAction').value;
+    const raw = mirrorEl('mirrorSite').value.trim();
+    const chosen = mirrorEl('mirrorAction').value;
     renderMirrorResult(parseHost(raw), chosen, continueUrl);
   });
 

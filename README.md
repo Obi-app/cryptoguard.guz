@@ -4,17 +4,19 @@ Public search homepage: https://obi-app.github.io/cryptoguard.guz/
 
 # CryptoGuard Homepage — Public Settings Edition
 
-Open `index.html` in a modern browser to preview.
+Open `index.html` in a modern browser to preview, or run `npm start` for the local preview server on port 10000.
 
 ## Included
 - Original CryptoGuard branding and sky-blue / vivid-green / white palette
-- Responsive homepage with search, Explore cards and public settings
-- Public settings: appearance, Safe Search request, result tab preference, region, language preference, larger text, reduced motion, and local preference storage
+- Responsive public homepage with search, Ask AI, Explore cards, Security, About, and public settings
+- Topic chips that open results right away
+- Public settings: appearance, Safe Search request, topic-chip Ask AI preference, result tab preference, region, language preference, larger text, reduced motion, and local preference storage
 - No sign-in required for public preferences
 
 ## Important demo limitations
 - Search is currently routed to DuckDuckGo; this is not an independent CryptoGuard search index.
-- Safe Search is passed as a request parameter to the external provider; provider behavior may vary.
+- Ask AI opens Duck.ai (an external AI assistant) with your question. CryptoGuard.guz does not run its own AI model and cannot follow people around other websites after they leave this page.
+- Safe Search is passed as a request parameter to the web search provider; provider behavior may vary.
 - Preferences are stored in browser local storage only when enabled.
 - Language selection is a preference only; full translations are not implemented.
 - Trust Passport has been removed from the public homepage in this version.

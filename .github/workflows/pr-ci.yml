@@ -1,0 +1,41 @@
+name: CryptoGuard PR checks
+on:
+  pull_request:
+    branches:
+      - main
+permissions:
+  contents: read
+jobs:
+  build-public-site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out site
+        uses: actions/checkout@v4
+      - name: Build public-only site
+        run: bash scripts/build-public-site.sh
+      - name: Syntax-check JavaScript
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          files=(*.js)
+          if ((${#files[@]} == 0)); then
+            echo 'No JavaScript files found' >&2
+            exit 1
+          fi
+          for f in "${files[@]}"; do
+            node --check "$f"
+            echo "ok $f"
+          done
+      - name: Verify required public pages are packaged
+        run: |
+          set -euo pipefail
+          for f in index.html results.html legal.html terms.html privacy-public.html destination-check.js styles.css; do
+            test -f "_site/$f"
+            echo "packaged $f"
+          done
+          test ! -f _site/server.js
+          test ! -f _site/README.md
+          test ! -d _site/owner
+          python3 -m json.tool _site/search-index.json >/dev/null
+          echo 'Public site package looks valid.'

@@ -49,7 +49,7 @@ The page uses original CryptoGuard-authored layout, wording, styling, and a simp
 
 ## Security and maintenance
 
-GitHub Pages publishes the allowlisted public site from `main` via `scripts/build-public-site.sh`. The scheduled `CryptoGuard site health` workflow checks the public homepage over HTTPS and asserts that build/owner paths such as `server.js`, `README.md`, `package.json`, and `privacy-owner.html` return 404 on the website. Dependabot proposes GitHub Actions updates each week.
+GitHub Pages publishes the allowlisted public site from `main` via `scripts/build-public-site.sh`. Pull requests to `main` run `CryptoGuard PR checks` (public build, JS syntax, required packaged pages). The scheduled `CryptoGuard site health` workflow checks the public homepage over HTTPS and asserts that build/owner paths such as `server.js`, `README.md`, `package.json`, and `privacy-owner.html` return 404 on the website. Dependabot proposes GitHub Actions updates each week.
 
 The Node preview server adds response security headers locally; GitHub Pages hosts static files and does not run that server. Do not put credentials, API keys, or private data in this repository.
 

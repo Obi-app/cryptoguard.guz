@@ -6,9 +6,13 @@ const files = new Map([
   ['/', ['index.html', 'text/html; charset=utf-8']],
   ['/index.html', ['index.html', 'text/html; charset=utf-8']],
   ['/results.html', ['results.html', 'text/html; charset=utf-8']],
+  ['/privacy.html', ['privacy.html', 'text/html; charset=utf-8']],
+  ['/privacy-public.html', ['privacy-public.html', 'text/html; charset=utf-8']],
+  ['/privacy-owner.html', ['privacy-owner.html', 'text/html; charset=utf-8']],
   ['/styles.css', ['styles.css', 'text/css; charset=utf-8']],
   ['/app.js', ['app.js', 'text/javascript; charset=utf-8']],
   ['/results.js', ['results.js', 'text/javascript; charset=utf-8']],
+  ['/privacy-nav.js', ['privacy-nav.js', 'text/javascript; charset=utf-8']],
   ['/search-index.json', ['search-index.json', 'application/json; charset=utf-8']],
   ['/logo.svg', ['logo.svg', 'image/svg+xml']],
   ['/favicon.svg', ['favicon.svg', 'image/svg+xml']]

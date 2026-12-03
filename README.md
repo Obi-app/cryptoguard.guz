@@ -1,10 +1,21 @@
 # CryptoGuard.guz — public free search software
 
-**Use it on the internet (anyone, no account):** https://obi-app.github.io/cryptoguard.guz/
+**Public website (anyone):** https://obi-app.github.io/cryptoguard.guz/
 
 **Product page:** https://obi-app.github.io/cryptoguard.guz/software.html
 
 CryptoGuard.guz is independent public software: CryptoGuard Search and CryptoGuard AI on a free homepage anyone can open. It is not affiliated with Google or other search brands.
+
+## What is public vs private
+
+GitHub Pages publishes **only** the visitor-facing files built into `_site/` by `scripts/build-public-site.sh`.
+
+**Not published on the website:**
+- `server.js`, `package.json`, `README.md` (how the project is built/run)
+- `owner/` (owner-only notes such as `owner/privacy-owner.html`)
+- `.github/`, `scripts/`, secrets patterns listed in `.gitignore`
+
+The owner privacy notice is for the operator and stays off the public site. Open it locally with `npm start` at `/privacy-owner.html` or `/owner/privacy-owner.html`.
 
 Open `index.html` in a modern browser to preview, or run `npm start` for the local preview server on port 10000.
 
@@ -15,7 +26,7 @@ Open `index.html` in a modern browser to preview, or run `npm start` for the loc
 - Discovery helpers: `robots.txt`, `sitemap.xml`, `llms.txt`, Open Graph / Twitter cards, structured data via `schema.js`
 - CryptoGuard Search and **CryptoGuard AI** on the search bar, Explore cards, Security, Software, and public settings
 - Free unlimited CryptoGuard Search and CryptoGuard AI on this site: no account, no paid plan, no CryptoGuard.guz usage caps
-- Separate original privacy notices for public visitors (`privacy-public.html`) and the main owner (`privacy-owner.html`)
+- Public visitor privacy notice (`privacy-public.html`) on the public site
 
 ## Important product limitations
 - CryptoGuard Search keeps results on CryptoGuard.guz (`results.html`) using a CryptoGuard content index plus open Wikipedia references. This is not a full web crawler or Google-scale index.
@@ -28,12 +39,14 @@ Open `index.html` in a modern browser to preview, or run `npm start` for the loc
 - No backend, user accounts, authentication, owner controls, billing, or live crypto market data are included.
 
 ## Copyright
-The page uses original CryptoGuard-authored layout, wording, styling, and a simple custom shield mark. It does not use Google logos, Google source code, Google privacy-policy text, or copied proprietary assets. Separating public and owner privacy notices is a common website practice; the CryptoGuard notices are original project text, not a copy of another company’s policy. General search-engine usability conventions are not exclusive to one provider.
+The page uses original CryptoGuard-authored layout, wording, styling, and a simple custom shield mark. It does not use Google logos, Google source code, Google privacy-policy text, or copied proprietary assets. General search-engine usability conventions are not exclusive to one provider.
 
 ## Security and maintenance
 
-GitHub Pages publishes the static site for free from `main`. The scheduled `CryptoGuard site health` workflow checks the public homepage and stylesheet over HTTPS and looks for the expected security controls. Dependabot proposes GitHub Actions updates each week.
+GitHub Pages publishes the allowlisted public site from `main` via `scripts/build-public-site.sh`. The scheduled `CryptoGuard site health` workflow checks the public homepage over HTTPS and asserts that build/owner paths such as `server.js`, `README.md`, `package.json`, and `privacy-owner.html` return 404 on the website. Dependabot proposes GitHub Actions updates each week.
 
-The Node preview server adds response security headers locally; GitHub Pages hosts static files and does not run that server. Do not put credentials, API keys, or private data in this public repository.
+The Node preview server adds response security headers locally; GitHub Pages hosts static files and does not run that server. Do not put credentials, API keys, or private data in this repository.
 
 Guardian threat detection, malware scanning, download quarantine, website permission controls, and cryptocurrency wallet protections are not implemented here.
+
+**Note:** This GitHub repository is currently public, so source files may still be visible on github.com even when they are not on the website. Keep secrets out of the repo. For stronger privacy of build/owner materials, the repository itself can be made private while Pages stays public.

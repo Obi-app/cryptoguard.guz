@@ -18,15 +18,9 @@
     "href": "./privacy-public.html"
   },
   {
-    "title": "Owner privacy notice",
-    "summary": "Separate CryptoGuard.guz notice for the main owner or operator, kept apart from the public visitor notice.",
-    "tags": ["privacy", "owner", "operator", "project"],
-    "href": "./privacy-owner.html"
-  },
-  {
     "title": "Privacy center",
-    "summary": "Choose the public visitor notice or the owner notice. Original CryptoGuard wording, not copied from another brand.",
-    "tags": ["privacy", "center", "public", "owner"],
+    "summary": "Public privacy notice for CryptoGuard.guz visitors. Original CryptoGuard wording, not copied from another brand.",
+    "tags": ["privacy", "center", "public", "visitor"],
     "href": "./privacy.html"
   },
   {
@@ -42,9 +36,15 @@
     "href": "./#security"
   },
   {
+    "title": "Software",
+    "summary": "CryptoGuard.guz public free search software product page — what anyone can use on the open internet.",
+    "tags": ["software", "product", "public", "free"],
+    "href": "./software.html"
+  },
+  {
     "title": "About CryptoGuard.guz",
-    "summary": "An independent free public demo with original CryptoGuard branding. Not affiliated with Google or other search brands.",
-    "tags": ["about", "independent", "demo", "brand"],
+    "summary": "Independent public free search software with original CryptoGuard branding. Not affiliated with Google or other search brands.",
+    "tags": ["about", "independent", "software", "brand"],
     "href": "./#about"
   },
   {

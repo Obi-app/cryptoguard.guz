@@ -17,12 +17,14 @@ jobs:
     steps:
       - name: Check out site
         uses: actions/checkout@v4
+      - name: Build public-only site
+        run: bash scripts/build-public-site.sh
       - name: Configure Pages
         uses: actions/configure-pages@v5
-      - name: Upload site files
+      - name: Upload public site only
         uses: actions/upload-pages-artifact@v4
         with:
-          path: .
+          path: _site
   deploy:
     needs: build
     environment:

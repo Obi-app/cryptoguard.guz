@@ -42,6 +42,12 @@
     "href": "./software.html"
   },
   {
+    "title": "Digital Truth Mirror",
+    "summary": "Educational checklist before you visit a website or download a file from the open internet. Not a live malware or phishing scan. Opened from the CryptoGuard logo and before leaving for open-internet destinations.",
+    "tags": ["truth mirror", "download", "checklist", "safety", "education"],
+    "href": "./mirror.html"
+  },
+  {
     "title": "About CryptoGuard.guz",
     "summary": "Independent public free search software with original CryptoGuard branding. Not affiliated with Google or other search brands.",
     "tags": ["about", "independent", "software", "brand"],

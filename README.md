@@ -27,6 +27,7 @@ Open `index.html` in a modern browser to preview, or run `npm start` for the loc
 - CryptoGuard Search and **CryptoGuard AI** on the search bar, Explore cards, Security, Software, and public settings
 - Free unlimited CryptoGuard Search and CryptoGuard AI on this site: no account, no paid plan, no CryptoGuard.guz usage caps
 - Public visitor privacy notice (`privacy-public.html`) on the public site
+- Digital Truth Mirror (`mirror.html`): educational checklist from the logo and before open-internet destinations/downloads — not a live malware scan
 
 ## Important product limitations
 - CryptoGuard Search keeps results on CryptoGuard.guz (`results.html`) using a CryptoGuard content index plus open-internet references from public sources (Wikipedia and DuckDuckGo Instant Answer data). This is not a full web crawler or Google-scale index of the entire internet.

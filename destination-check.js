@@ -19,20 +19,16 @@
     const text = String(raw || '').trim();
     if (!text) throw new Error('No destination entered');
     const url = new URL(text.includes('://') ? text : 'https://' + text);
-    if (BRAND_HOSTS.test(url.hostname)) {
-      const live = new URL(LIVE_SITE);
-      const suffix = url.pathname && url.pathname !== '/' ? url.pathname.replace(/^\//, '') : '';
-      return new URL(suffix, live);
-    }
+    // Brand host always maps to the fixed live Pages origin — never join unsanitized paths
+    // (new URL(suffix, base) would treat absolute/protocol-relative paths as a new origin).
+    if (BRAND_HOSTS.test(url.hostname)) return new URL(LIVE_SITE);
     return url;
   }
 
   /** Site home page for a destination query (scheme + host + /), Google-style. */
   function homepageUrl(raw) {
+    if (isBrandAlias(raw)) return LIVE_SITE;
     const url = normalizeUrl(raw);
-    if (url.hostname === 'obi-app.github.io' && /^\/cryptoguard\.guz(\/|$)/i.test(url.pathname)) {
-      return LIVE_SITE;
-    }
     return url.origin + '/';
   }
 

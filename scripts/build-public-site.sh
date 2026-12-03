@@ -12,9 +12,11 @@ allow=(
   privacy.html
   privacy-public.html
   software.html
+  mirror.html
   404.html
   app.js
   results.js
+  mirror.js
   privacy-nav.js
   schema.js
   styles.css

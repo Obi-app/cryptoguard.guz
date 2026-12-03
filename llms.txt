@@ -7,12 +7,14 @@
 - Search: https://obi-app.github.io/cryptoguard.guz/results.html
 - Privacy: https://obi-app.github.io/cryptoguard.guz/privacy.html
 - Digital Truth Mirror: https://obi-app.github.io/cryptoguard.guz/mirror.html
+- Global Threat Weather: https://obi-app.github.io/cryptoguard.guz/threat-weather.html
 
 ## What it is
 CryptoGuard.guz is independent public software with CryptoGuard Search and CryptoGuard AI.
 No account is required. CryptoGuard Search and CryptoGuard AI are free and unlimited on this site.
 The public site is on the open internet. Search keeps results on CryptoGuard.guz and looks up open-internet references from public sources.
 Digital Truth Mirror is an educational checklist before visiting or downloading from open-internet destinations. It is not a live security scan.
+Global Threat Weather™ is a concept preview / illustrative awareness board. It is not live threat intelligence.
 
 ## What it is not
 Not affiliated with Google or other search brands.

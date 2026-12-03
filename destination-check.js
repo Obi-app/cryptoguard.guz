@@ -25,10 +25,15 @@
     return url;
   }
 
+  function isLivePagesSite(url) {
+    return url.hostname === 'obi-app.github.io' && /^\/cryptoguard\.guz(\/|$)/i.test(url.pathname);
+  }
+
   /** Site home page for a destination query (scheme + host + /), Google-style. */
   function homepageUrl(raw) {
     if (isBrandAlias(raw)) return LIVE_SITE;
     const url = normalizeUrl(raw);
+    if (isLivePagesSite(url)) return LIVE_SITE;
     return url.origin + '/';
   }
 

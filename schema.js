@@ -11,7 +11,7 @@
         name: 'CryptoGuard.guz',
         alternateName: ['CryptoGuard', 'CryptoGuard Search'],
         description:
-          'Public free search software with CryptoGuard Search and CryptoGuard AI. Independent homepage anyone can use online — no account required.',
+          'Public free search software on the open internet with CryptoGuard Search and CryptoGuard AI. Independent homepage anyone can use online — no account required.',
         inLanguage: 'en',
         publisher: { '@id': base + '#software' },
         potentialAction: {
@@ -31,7 +31,7 @@
         image: base + 'og-image.png',
         logo: base + 'logo.svg',
         description:
-          'Independent public free search software: CryptoGuard Search and CryptoGuard AI on CryptoGuard.guz. No account, no paid plan, and no CryptoGuard.guz usage caps.',
+          'Independent public free search software on CryptoGuard.guz: on-site results plus open-internet references from public sources. No account, no paid plan, and no CryptoGuard.guz usage caps.',
         isAccessibleForFree: true,
         offers: {
           '@type': 'Offer',

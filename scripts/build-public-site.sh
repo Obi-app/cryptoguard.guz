@@ -18,6 +18,7 @@ allow=(
   app.js
   results.js
   mirror.js
+  destination-check.js
   threat-weather.js
   privacy-nav.js
   schema.js

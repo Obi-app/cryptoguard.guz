@@ -10,15 +10,20 @@ const files = new Map([
   ['/privacy-public.html', ['privacy-public.html', 'text/html; charset=utf-8']],
   ['/privacy-owner.html', ['privacy-owner.html', 'text/html; charset=utf-8']],
   ['/404.html', ['404.html', 'text/html; charset=utf-8']],
+  ['/software.html', ['software.html', 'text/html; charset=utf-8']],
   ['/styles.css', ['styles.css', 'text/css; charset=utf-8']],
   ['/app.js', ['app.js', 'text/javascript; charset=utf-8']],
   ['/results.js', ['results.js', 'text/javascript; charset=utf-8']],
   ['/privacy-nav.js', ['privacy-nav.js', 'text/javascript; charset=utf-8']],
+  ['/schema.js', ['schema.js', 'text/javascript; charset=utf-8']],
   ['/search-index.json', ['search-index.json', 'application/json; charset=utf-8']],
+  ['/site.webmanifest', ['site.webmanifest', 'application/manifest+json']],
   ['/logo.svg', ['logo.svg', 'image/svg+xml']],
   ['/favicon.svg', ['favicon.svg', 'image/svg+xml']],
+  ['/og-image.png', ['og-image.png', 'image/png']],
   ['/robots.txt', ['robots.txt', 'text/plain; charset=utf-8']],
-  ['/sitemap.xml', ['sitemap.xml', 'application/xml; charset=utf-8']]
+  ['/sitemap.xml', ['sitemap.xml', 'application/xml; charset=utf-8']],
+  ['/llms.txt', ['llms.txt', 'text/plain; charset=utf-8']]
 ]);
 const headers = {
   'X-Content-Type-Options': 'nosniff',

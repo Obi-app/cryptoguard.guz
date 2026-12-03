@@ -1,22 +1,23 @@
-# CryptoGuard.guz homepage
+# CryptoGuard.guz — public free search software
 
-Public search homepage (free on the internet for anyone): https://obi-app.github.io/cryptoguard.guz/
+**Use it on the internet (anyone, no account):** https://obi-app.github.io/cryptoguard.guz/
 
-# CryptoGuard Homepage — Public Settings Edition
+**Product page:** https://obi-app.github.io/cryptoguard.guz/software.html
+
+CryptoGuard.guz is independent public software: CryptoGuard Search and CryptoGuard AI on a free homepage anyone can open. It is not affiliated with Google or other search brands.
 
 Open `index.html` in a modern browser to preview, or run `npm start` for the local preview server on port 10000.
 
-## Included
-- Independent CryptoGuard branding: original logo (`logo.svg`), tab icon (`favicon.svg`), and CryptoGuard Search bar mark
-- Sky-blue / vivid-green / white palette with responsive public homepage
-- CryptoGuard Search and **CryptoGuard AI** on the search bar, Explore cards, Security, About, and public settings
+## Product surface
+- Public free service on GitHub Pages — share the URL; no invite required
+- Independent CryptoGuard branding: original logo (`logo.svg`), tab icon (`favicon.svg`), share image (`og-image.png`)
+- Installable web app manifest (`site.webmanifest`)
+- Discovery helpers: `robots.txt`, `sitemap.xml`, `llms.txt`, Open Graph / Twitter cards, structured data via `schema.js`
+- CryptoGuard Search and **CryptoGuard AI** on the search bar, Explore cards, Security, Software, and public settings
 - Free unlimited CryptoGuard Search and CryptoGuard AI on this site: no account, no paid plan, no CryptoGuard.guz usage caps
-- Topic chips that open results right away
-- Public settings: appearance, Safe Search request, topic-chip CryptoGuard AI preference, result tab preference, region, language preference, larger text, reduced motion, and local preference storage
-- No sign-in required for public preferences
-- Separate original privacy notices for public visitors (`privacy-public.html`) and the main owner (`privacy-owner.html`), linked from `privacy.html`
+- Separate original privacy notices for public visitors (`privacy-public.html`) and the main owner (`privacy-owner.html`)
 
-## Important demo limitations
+## Important product limitations
 - CryptoGuard Search keeps results on CryptoGuard.guz (`results.html`) using a CryptoGuard content index plus open Wikipedia references. This is not a full web crawler or Google-scale index.
 - CryptoGuard AI answers on the same CryptoGuard results page from that index and open references. CryptoGuard.guz does not run a private large language model and does not meter usage on this site.
 - Safe Search is a stored preference for future ranking controls; open-reference availability still depends on Wikipedia.

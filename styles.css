@@ -34,7 +34,14 @@ body.dark .nav-home{background:#17394b!important;color:#e7f6fb!important;border-
 .privacy-hero{margin-top:48px}.privacy-split{margin-top:8px}.privacy-split h2{margin:0 0 6px;font-size:19px}.privacy-panel{margin-top:36px}.privacy-panel h2{font-size:17px;margin:22px 0 8px}.privacy-panel a{color:var(--blue2);font-weight:700;text-decoration:none}.privacy-panel a:hover{text-decoration:underline}.privacy-legal{margin-top:22px;font-size:12px;color:var(--muted)}
 footer a{color:inherit;font-weight:700;text-decoration:none}footer a:hover{text-decoration:underline}
 body.dark .search-brand{border-color:#315568}body.dark .search-product{color:#7ec8e8}
-.about-panel{max-width:760px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:28px 30px;box-shadow:0 8px 25px rgba(25,88,116,.05)}.about-panel p{margin:0 0 14px;color:var(--ink)}.about-panel ul{margin:0;padding-left:1.15em;color:var(--muted)}.about-panel li{margin:0 0 8px}.about-panel li:last-child{margin-bottom:0}
+.about-panel{max-width:760px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:28px 30px;box-shadow:0 8px 25px rgba(25,88,116,.05)}.about-panel p{margin:0 0 14px;color:var(--ink)}.about-panel ul{margin:0;padding-left:1.15em;color:var(--muted)}.about-panel li{margin:0 0 8px}.about-panel li:last-child{margin-bottom:0}.about-panel a{color:var(--blue2);font-weight:700;text-decoration:none}.about-panel a:hover{text-decoration:underline}
+.software-eyebrow{margin:0 auto 14px}.software-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:8px auto 0;max-width:640px}
+.software-primary,.software-secondary{display:inline-flex;align-items:center;justify-content:center;border-radius:12px;padding:12px 18px;font-weight:750;text-decoration:none}
+.software-primary{color:#fff;background:linear-gradient(110deg,var(--blue),var(--green))}
+.software-secondary{color:#176e9f;background:#fff;border:1px solid #b9d9e6}
+.software-panel code{font-size:12px;background:var(--soft);padding:1px 6px;border-radius:6px}
+body.dark .software-secondary{background:#17394b;color:#cce3ed;border-color:#315568}
+body.dark .software-panel code{background:#102d3d}
 body.dark .settings-trigger{background:#17394b!important;color:#e7f6fb!important;border-color:#6ea4bb!important}
 body.dark .about-panel{background:#17394b;border-color:#315568}
 .results-page .results-main{max-width:860px;margin:28px auto 0;padding:0 22px 40px}

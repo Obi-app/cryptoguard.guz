@@ -1,0 +1,26 @@
+{
+  "name": "CryptoGuard.guz",
+  "short_name": "CryptoGuard",
+  "description": "Public free CryptoGuard Search and CryptoGuard AI homepage — independent software anyone can use online.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#e7f7ff",
+  "theme_color": "#1686c9",
+  "lang": "en",
+  "categories": ["utilities", "productivity", "security"],
+  "icons": [
+    {
+      "src": "logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

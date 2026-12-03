@@ -20,7 +20,7 @@ jobs:
       - name: Build public-only site
         run: bash scripts/build-public-site.sh
       - name: Configure Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
       - name: Upload public site only
         uses: actions/upload-pages-artifact@v4
         with:

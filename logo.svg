@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="CryptoGuard.guz">
+  <defs>
+    <linearGradient id="cg" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1588cb"/>
+      <stop offset="1" stop-color="#35a853"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="18" fill="url(#cg)"/>
+  <path d="M32 10.5 48.5 17v14.2c0 11.4-7.2 19.2-16.5 22.8C23.7 50.4 16.5 42.6 16.5 31.2V17L32 10.5Z" fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round"/>
+  <path d="m24.2 32.2 5.4 5.4 11.2-11.2" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

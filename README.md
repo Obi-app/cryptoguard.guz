@@ -7,15 +7,16 @@ Public search homepage: https://obi-app.github.io/cryptoguard.guz/
 Open `index.html` in a modern browser to preview, or run `npm start` for the local preview server on port 10000.
 
 ## Included
-- Original CryptoGuard branding and sky-blue / vivid-green / white palette
-- Responsive public homepage with search, **CryptoGuard AI** on the search bar, Explore cards, Security, About, and public settings
-- Free unlimited Search and CryptoGuard AI on this site: no account, no paid plan, no CryptoGuard.guz usage caps
+- Independent CryptoGuard branding: original logo (`logo.svg`), tab icon (`favicon.svg`), and CryptoGuard Search bar mark
+- Sky-blue / vivid-green / white palette with responsive public homepage
+- CryptoGuard Search and **CryptoGuard AI** on the search bar, Explore cards, Security, About, and public settings
+- Free unlimited CryptoGuard Search and CryptoGuard AI on this site: no account, no paid plan, no CryptoGuard.guz usage caps
 - Topic chips that open results right away
 - Public settings: appearance, Safe Search request, topic-chip CryptoGuard AI preference, result tab preference, region, language preference, larger text, reduced motion, and local preference storage
 - No sign-in required for public preferences
 
 ## Important demo limitations
-- Search is currently routed to DuckDuckGo; this is not an independent CryptoGuard search index.
+- The homepage, logo, and CryptoGuard Search interface are original and independent. Result pages are still routed to DuckDuckGo for now; this is not yet a CryptoGuard-hosted web index.
 - CryptoGuard AI opens Duck.ai (a free external AI assistant) with your question. CryptoGuard.guz does not run its own AI model, does not meter usage on this site, and cannot follow people around other websites after they leave this page. The external partner may still apply its own fair-use rules.
 - Safe Search is passed as a request parameter to the web search provider; provider behavior may vary.
 - Preferences are stored in browser local storage only when enabled.

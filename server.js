@@ -9,13 +9,16 @@ const files = new Map([
   ['/privacy.html', ['privacy.html', 'text/html; charset=utf-8']],
   ['/privacy-public.html', ['privacy-public.html', 'text/html; charset=utf-8']],
   ['/privacy-owner.html', ['privacy-owner.html', 'text/html; charset=utf-8']],
+  ['/404.html', ['404.html', 'text/html; charset=utf-8']],
   ['/styles.css', ['styles.css', 'text/css; charset=utf-8']],
   ['/app.js', ['app.js', 'text/javascript; charset=utf-8']],
   ['/results.js', ['results.js', 'text/javascript; charset=utf-8']],
   ['/privacy-nav.js', ['privacy-nav.js', 'text/javascript; charset=utf-8']],
   ['/search-index.json', ['search-index.json', 'application/json; charset=utf-8']],
   ['/logo.svg', ['logo.svg', 'image/svg+xml']],
-  ['/favicon.svg', ['favicon.svg', 'image/svg+xml']]
+  ['/favicon.svg', ['favicon.svg', 'image/svg+xml']],
+  ['/robots.txt', ['robots.txt', 'text/plain; charset=utf-8']],
+  ['/sitemap.xml', ['sitemap.xml', 'application/xml; charset=utf-8']]
 ]);
 const headers = {
   'X-Content-Type-Options': 'nosniff',
@@ -32,11 +35,12 @@ const server = http.createServer((req, res) => {
   if (req.method !== 'GET' && req.method !== 'HEAD') {
     res.writeHead(405, { ...headers, Allow: 'GET, HEAD' }).end('Method not allowed'); return;
   }
-  const entry = files.get(pathname);
+  const entry = files.get(pathname) || (pathname !== '/404.html' ? ['404.html', 'text/html; charset=utf-8'] : null);
+  const notFound = !files.get(pathname);
   if (!entry) { res.writeHead(404, { ...headers, 'Content-Type': 'text/plain; charset=utf-8' }).end('Not found'); return; }
   fs.readFile(path.join(__dirname, entry[0]), (error, data) => {
     if (error) { res.writeHead(500, { ...headers, 'Content-Type': 'text/plain; charset=utf-8' }).end('Server error'); return; }
-    res.writeHead(200, { ...headers, 'Content-Type': entry[1], 'Content-Length': data.length });
+    res.writeHead(notFound ? 404 : 200, { ...headers, 'Content-Type': entry[1], 'Content-Length': data.length });
     res.end(req.method === 'HEAD' ? undefined : data);
   });
 });

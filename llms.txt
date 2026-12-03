@@ -3,6 +3,7 @@
 > Public free search software anyone can use on the internet.
 
 - Site: https://obi-app.github.io/cryptoguard.guz/
+- Note: CryptoGuard.guz is the product name. The live public address is the GitHub Pages URL above; cryptoguard.guz is not a resolvable public DNS domain.
 - Product page: https://obi-app.github.io/cryptoguard.guz/software.html
 - Search: https://obi-app.github.io/cryptoguard.guz/results.html
 - Privacy: https://obi-app.github.io/cryptoguard.guz/privacy.html

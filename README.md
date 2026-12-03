@@ -2,6 +2,8 @@
 
 **Public website (anyone):** https://obi-app.github.io/cryptoguard.guz/
 
+> Use the GitHub Pages URL above. `CryptoGuard.guz` is the product name; `https://cryptoguard.guz/` is not a public DNS name (`.guz` is not a real TLD).
+
 **Product page:** https://obi-app.github.io/cryptoguard.guz/software.html
 
 CryptoGuard.guz is independent public software: CryptoGuard Search and CryptoGuard AI on a free homepage anyone can open. It is not affiliated with Google or other search brands.

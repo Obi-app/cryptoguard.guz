@@ -27,11 +27,13 @@ Open `index.html` in a modern browser to preview, or run `npm start` for the loc
 - CryptoGuard Search and **CryptoGuard AI** on the search bar, Explore cards, Security, Software, and public settings
 - Free unlimited CryptoGuard Search and CryptoGuard AI on this site: no account, no paid plan, no CryptoGuard.guz usage caps
 - Public visitor privacy notice (`privacy-public.html`) on the public site
-- Digital Truth Mirror (`mirror.html`): educational checklist before open-internet destinations/downloads — not a live malware scan
+- Direct destination checks on every search (`destination-check.js`): DNS + basic reachability from the browser — not malware scanning
+- Digital Truth Mirror (`mirror.html`): connects for DNS/reachability, then shows an educational checklist — not a live malware scan
 - Global Threat Weather™ (`threat-weather.html`): illustrative awareness board opened from the logo — concept preview, not live threat intelligence
 
 ## Important product limitations
 - CryptoGuard Search keeps results on CryptoGuard.guz (`results.html`) using a CryptoGuard content index plus open-internet references from public sources (Wikipedia and DuckDuckGo Instant Answer data). This is not a full web crawler or Google-scale index of the entire internet.
+- Every search runs basic destination checks (DNS via Cloudflare DoH and a no-cors reachability probe) for URL-like queries and open-internet result links. That is connectivity/URL signal checking only — not Guardian threat detection or malware scanning.
 - CryptoGuard AI answers on the same CryptoGuard results page from that index and open-internet references. CryptoGuard.guz does not run a private large language model and does not meter usage on this site.
 - Safe Search hides open-internet titles that match a small explicit-term list; it is not a full web Safe Search filter.
 - Region preferences are stored for CryptoGuard Search as the index grows; they do not change open-internet lookups yet.

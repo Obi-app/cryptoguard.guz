@@ -14,7 +14,7 @@
 <meta property="og:description" content="On-site CryptoGuard Search results from public free CryptoGuard.guz software.">
 <meta property="og:url" content="https://obi-app.github.io/cryptoguard.guz/results.html">
 <meta property="og:image" content="https://obi-app.github.io/cryptoguard.guz/og-image.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://en.wikipedia.org https://api.duckduckgo.com; form-action 'self'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https: http: https://cloudflare-dns.com; form-action 'self'; base-uri 'none'; object-src 'none'">
 <title>CryptoGuard Search</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="logo.svg">
@@ -47,18 +47,22 @@
   </form>
   <p class="results-status" id="status" role="status" aria-live="polite">Searching…</p>
   <p class="results-note safe-note" id="safeNote" hidden></p>
+  <section class="results-section dest-section" aria-labelledby="destHeading" id="destSection" hidden>
+    <div class="dest-report" id="destReport"></div>
+  </section>
   <section class="results-section" aria-labelledby="ownHeading">
     <h2 id="ownHeading">From CryptoGuard</h2>
     <div class="results-list" id="ownResults"></div>
   </section>
   <section class="results-section" aria-labelledby="webHeading">
     <h2 id="webHeading">Open internet references</h2>
-    <p class="results-note">These open-internet references are shown inside CryptoGuard Search. They come from public sources such as Wikipedia and open Instant Answer data — not a Google-scale crawl, and not another search brand’s results page. Opening an open-internet link first offers Digital Truth Mirror (educational checklist), especially useful before downloads.</p>
+    <p class="results-note">These open-internet references are shown inside CryptoGuard Search. CryptoGuard connects to each listed destination for DNS and basic reachability on every search. That is not a malware or phishing scan. Opening a link still offers Digital Truth Mirror before you leave.</p>
     <div class="results-list" id="webResults"></div>
   </section>
 </main>
 <footer><span>© 2026 CryptoGuard.guz. Public free software.</span><span><a href="software.html">Software</a> · <a href="privacy-public.html">Public privacy</a></span></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="destination-check.js"></script>
 <script src="results.js"></script>
 <script src="mirror.js"></script>
 </body>

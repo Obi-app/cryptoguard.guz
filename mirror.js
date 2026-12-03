@@ -77,13 +77,14 @@ function suggestActionForUrl(url) {
   return DOWNLOAD_EXT.test(url || '') ? 'download' : 'visit';
 }
 
-function buildMirrorHtml(host, action, continueUrl) {
+function buildMirrorHtml(host, action, continueUrl, scanHtml) {
   const checks = ACTION_CHECKS[action] || ACTION_CHECKS.visit;
   const label = ACTION_LABELS[action] || ACTION_LABELS.visit;
   const continueBlock = continueUrl
-    ? '<p class="mirror-continue-wrap"><a class="software-primary mirror-continue" href="' + escapeHtml(continueUrl) + '" rel="noopener noreferrer" target="_blank">Continue to open-internet destination →</a></p><p class="mirror-note">Opening the destination leaves CryptoGuard.guz. Digital Truth Mirror does not scan that destination.</p>'
+    ? '<p class="mirror-continue-wrap"><a class="software-primary mirror-continue" href="' + escapeHtml(continueUrl) + '" rel="noopener noreferrer" target="_blank">Continue to open-internet destination →</a></p><p class="mirror-note">Opening the destination leaves CryptoGuard.guz. Basic destination checks already ran above — this is still not a malware or phishing scan.</p>'
     : '';
   return (
+    (scanHtml || '') +
     '<h4>Preview for: ' + escapeHtml(host) + '</h4>' +
     '<p>Before you ' + escapeHtml(label) + ', consider:</p>' +
     '<ul>' + checks.map((item) => '<li>' + escapeHtml(item) + '</li>').join('') + '</ul>' +
@@ -93,11 +94,29 @@ function buildMirrorHtml(host, action, continueUrl) {
   );
 }
 
-function renderMirrorResult(host, action, continueUrl) {
+async function runMirrorDestinationScan(raw, continueUrl) {
+  const api = window.CryptoGuardDestination;
+  const target = (continueUrl || raw || '').trim();
+  if (!api || !target || !api.looksLikeDestination(target)) return '';
+  const report = await api.checkDestination(target);
+  const box = document.createElement('div');
+  box.className = 'dest-report mirror-dest-report';
+  api.renderReport(box, report, 'Live destination connection');
+  return box.innerHTML;
+}
+
+async function renderMirrorResult(host, action, continueUrl, rawForScan) {
   const result = mirrorEl('mirrorResult');
   if (!result) return;
-  result.innerHTML = buildMirrorHtml(host, action, continueUrl);
   result.hidden = false;
+  result.innerHTML = '<p class="dest-summary">Connecting to the destination for DNS and basic reachability…</p>';
+  let scanHtml = '';
+  try {
+    scanHtml = await runMirrorDestinationScan(rawForScan || host, continueUrl);
+  } catch (err) {
+    scanHtml = '<div class="dest-report mirror-dest-report"><p class="dest-summary dest-warn">Destination connection could not finish.</p></div>';
+  }
+  result.innerHTML = buildMirrorHtml(host, action, continueUrl, scanHtml);
   result.scrollIntoView({ behavior: document.body.classList.contains('reduced-motion') ? 'auto' : 'smooth', block: 'nearest' });
 }
 
@@ -129,19 +148,14 @@ function initMirrorPage() {
     e.preventDefault();
     const raw = mirrorEl('mirrorSite').value.trim();
     const chosen = mirrorEl('mirrorAction').value;
-    renderMirrorResult(parseHost(raw), chosen, continueUrl);
+    renderMirrorResult(parseHost(raw), chosen, continueUrl, raw || continueUrl);
   });
 
-  // If opened from an open-internet / download link, generate the checklist immediately.
   if (site || continueUrl) {
-    renderMirrorResult(parseHost(site || continueUrl), ACTION_LABELS[action] ? action : 'visit', continueUrl);
+    renderMirrorResult(parseHost(site || continueUrl), ACTION_LABELS[action] ? action : 'visit', continueUrl, continueUrl || site);
   }
 }
 
-/**
- * Send open-internet destinations through Digital Truth Mirror before leaving CryptoGuard.
- * Used on the results page for external links.
- */
 function attachTruthMirrorLinkGuard(root) {
   const scope = root || document;
   scope.addEventListener('click', (e) => {
@@ -149,7 +163,6 @@ function attachTruthMirrorLinkGuard(root) {
     if (!link) return;
     const href = link.getAttribute('href') || '';
     if (!/^https?:\/\//i.test(href)) return;
-    // Allow continuing from the Mirror page itself.
     if (link.classList.contains('mirror-continue')) return;
     e.preventDefault();
     const action = suggestActionForUrl(href);

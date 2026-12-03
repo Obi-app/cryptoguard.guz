@@ -14,7 +14,7 @@
 <meta property="og:description" content="Educational checklist before you visit or download from the open internet. Not a live malware or phishing scan.">
 <meta property="og:url" content="https://obi-app.github.io/cryptoguard.guz/mirror.html">
 <meta property="og:image" content="https://obi-app.github.io/cryptoguard.guz/og-image.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; form-action 'self'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https: http: https://cloudflare-dns.com; form-action 'self'; base-uri 'none'; object-src 'none'">
 <title>CryptoGuard.guz — Digital Truth Mirror</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="logo.svg">
@@ -42,7 +42,7 @@
   </div>
   <div class="mirror-panel">
     <h2>See what to check before you proceed</h2>
-    <p>Describe an online destination or action. This local tool creates a practical review checklist in your browser. It does not connect to or scan the destination.</p>
+    <p>Describe an online destination or action. CryptoGuard connects to that destination for DNS and basic reachability, then shows an educational checklist. This is not a malware or phishing scan.</p>
     <form class="mirror-form" id="mirrorForm">
       <label>Website or service (optional)<input id="mirrorSite" type="text" placeholder="example.com" autocomplete="off"></label>
       <label>What are you planning to do?
@@ -58,7 +58,7 @@
       <button type="submit">Generate my Digital Future Preview</button>
     </form>
     <div class="mirror-result" id="mirrorResult" role="status" aria-live="polite" hidden></div>
-    <p class="mirror-note">Important: Digital Truth Mirror is an educational decision-support tool, not a live reputation, malware, phishing, privacy-policy, wallet, or payment scan. It cannot predict outcomes or certify a site as safe. Verify independently and never enter passwords, recovery phrases, or private keys here.</p>
+    <p class="mirror-note">Important: Digital Truth Mirror connects for DNS/reachability and shows an educational checklist. It is not a live reputation, malware, phishing, privacy-policy, wallet, or payment scan. It cannot predict outcomes or certify a site as safe. Verify independently and never enter passwords, recovery phrases, or private keys here.</p>
   </div>
 </section>
 </main>
@@ -66,6 +66,7 @@
   <span>© 2026 CryptoGuard.guz. Public free software.</span>
   <span><a href="./">Home</a> · <a href="software.html">Software</a> · <a href="privacy-public.html">Public privacy</a></span>
 </footer>
+<script src="destination-check.js"></script>
 <script src="mirror.js"></script>
 </body>
 </html>

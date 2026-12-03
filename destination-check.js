@@ -1,0 +1,175 @@
+'use strict';
+
+(function (global) {
+  const DOWNLOAD_EXT = /\.(zip|rar|7z|tar|gz|tgz|exe|msi|dmg|pkg|apk|ipa|deb|rpm|iso|bat|cmd|ps1|dll|scr|jar|appimage)(\?|#|$)/i;
+  const SUSPICIOUS_HOST = /(^|\.)(xn--|bit\.ly|tinyurl\.com|t\.co)(\.|$)/i;
+  const IP_HOST = /^(\d{1,3}\.){3}\d{1,3}$/;
+
+  function looksLikeDestination(raw) {
+    const text = String(raw || '').trim();
+    if (!text || /\s/.test(text)) return false;
+    if (/^https?:\/\//i.test(text)) return true;
+    return /^(localhost|(\d{1,3}\.){3}\d{1,3}|([a-z0-9-]+\.)+[a-z]{2,})(:\d+)?(\/.*)?$/i.test(text);
+  }
+
+  function normalizeUrl(raw) {
+    const text = String(raw || '').trim();
+    if (!text) throw new Error('No destination entered');
+    return new URL(text.includes('://') ? text : 'https://' + text);
+  }
+
+  function localSignals(url) {
+    const signals = [];
+    if (url.protocol === 'https:') signals.push({ level: 'ok', text: 'Uses HTTPS in the address.' });
+    else if (url.protocol === 'http:') signals.push({ level: 'warn', text: 'Uses plain HTTP — traffic can be observed or altered on the path.' });
+    else signals.push({ level: 'warn', text: 'Unusual URL scheme: ' + url.protocol });
+
+    if (IP_HOST.test(url.hostname)) signals.push({ level: 'warn', text: 'Host is a raw IP address.' });
+    if (SUSPICIOUS_HOST.test(url.hostname)) signals.push({ level: 'warn', text: 'Host matches a shortener or punycode-style pattern — verify the final destination.' });
+    if (DOWNLOAD_EXT.test(url.pathname + url.search)) signals.push({ level: 'info', text: 'Path looks like a downloadable file — verify the publisher before running it.' });
+    if ((url.username || url.password)) signals.push({ level: 'warn', text: 'URL embeds credentials — treat as sensitive.' });
+    if (!signals.some((s) => s.level === 'ok' || s.level === 'warn' || s.level === 'info')) {
+      signals.push({ level: 'info', text: 'No extra local URL warnings from CryptoGuard’s basic checks.' });
+    }
+    return signals;
+  }
+
+  async function dnsLookup(hostname) {
+    const endpoint = 'https://cloudflare-dns.com/dns-query?' + new URLSearchParams({
+      name: hostname,
+      type: 'A'
+    }).toString();
+    const res = await fetch(endpoint, {
+      headers: { Accept: 'application/dns-json' }
+    });
+    if (!res.ok) throw new Error('DNS lookup failed (' + res.status + ')');
+    const data = await res.json();
+    const answers = (data.Answer || []).filter((row) => row && (row.type === 1 || row.type === 28 || row.type === 5));
+    return {
+      status: data.Status,
+      records: answers.map((row) => ({ type: row.type, data: row.data })),
+      ok: Number(data.Status) === 0 && answers.length > 0
+    };
+  }
+
+  async function connectivityProbe(urlString) {
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), 4500) : null;
+    try {
+      // no-cors: opaque success means the browser could start a network request to the destination.
+      await fetch(urlString, {
+        method: 'GET',
+        mode: 'no-cors',
+        cache: 'no-store',
+        signal: controller ? controller.signal : undefined
+      });
+      return { ok: true, detail: 'Browser reached the destination host (opaque response). Content was not readable due to web security rules.' };
+    } catch (err) {
+      const name = err && err.name;
+      if (name === 'AbortError') return { ok: false, detail: 'Destination probe timed out.' };
+      return { ok: false, detail: 'Destination probe did not complete (' + (err && err.message ? err.message : 'network error') + ').' };
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+
+  async function checkDestination(raw) {
+    const started = Date.now();
+    let url;
+    try {
+      url = normalizeUrl(raw);
+    } catch (err) {
+      return {
+        ok: false,
+        href: '',
+        host: '',
+        summary: 'Could not parse that destination.',
+        signals: [{ level: 'warn', text: err.message || 'Invalid destination.' }],
+        dns: null,
+        probe: null,
+        ms: Date.now() - started
+      };
+    }
+
+    const signals = localSignals(url);
+    let dns = null;
+    let probe = null;
+    try {
+      dns = await dnsLookup(url.hostname);
+      if (dns.ok) signals.push({ level: 'ok', text: 'DNS resolved for ' + url.hostname + '.' });
+      else signals.push({ level: 'warn', text: 'DNS did not return usable records for ' + url.hostname + '.' });
+    } catch (err) {
+      signals.push({ level: 'warn', text: 'DNS check unavailable: ' + (err.message || 'error') });
+    }
+    try {
+      probe = await connectivityProbe(url.toString());
+      signals.push({ level: probe.ok ? 'ok' : 'warn', text: probe.detail });
+    } catch (err) {
+      signals.push({ level: 'warn', text: 'Connectivity check failed: ' + (err.message || 'error') });
+    }
+
+    const hardWarn = signals.some((s) => s.level === 'warn');
+    return {
+      ok: !hardWarn && !!(dns && dns.ok),
+      href: url.toString(),
+      host: url.hostname,
+      summary: hardWarn
+        ? 'Connected for basic checks — review warnings before you continue.'
+        : 'Connected for basic checks — no major URL/DNS warnings from CryptoGuard’s limited probe.',
+      signals,
+      dns,
+      probe,
+      ms: Date.now() - started
+    };
+  }
+
+  function renderReport(container, report, title) {
+    if (!container || !report) return;
+    container.hidden = false;
+    container.innerHTML = '';
+    const head = document.createElement('div');
+    head.className = 'dest-report-head';
+    const h = document.createElement('h2');
+    h.textContent = title || 'Destination check';
+    const status = document.createElement('p');
+    status.className = 'dest-summary dest-' + (report.ok ? 'ok' : 'warn');
+    status.textContent = report.summary + (report.host ? ' · ' + report.host : '');
+    head.appendChild(h);
+    head.appendChild(status);
+    if (report.href) {
+      const link = document.createElement('p');
+      link.className = 'dest-href';
+      link.textContent = report.href;
+      head.appendChild(link);
+    }
+    const ul = document.createElement('ul');
+    ul.className = 'dest-signals';
+    report.signals.forEach((signal) => {
+      const li = document.createElement('li');
+      li.className = 'dest-' + signal.level;
+      li.textContent = signal.text;
+      ul.appendChild(li);
+    });
+    const note = document.createElement('p');
+    note.className = 'dest-note';
+    note.textContent = 'CryptoGuard connects to the destination for DNS and basic reachability only. This is not a malware, phishing, or Guardian threat scan and cannot certify a site as safe.';
+    container.appendChild(head);
+    container.appendChild(ul);
+    container.appendChild(note);
+  }
+
+  function badgeForReport(report) {
+    const span = document.createElement('span');
+    span.className = 'dest-badge dest-' + (report && report.ok ? 'ok' : 'warn');
+    span.textContent = report && report.ok ? 'DNS/reachability OK' : 'DNS/reachability warnings';
+    span.title = (report && report.summary ? report.summary + ' ' : '') + 'Basic DNS and reachability only — not a malware scan.';
+    return span;
+  }
+
+  global.CryptoGuardDestination = {
+    looksLikeDestination,
+    checkDestination,
+    renderReport,
+    badgeForReport
+  };
+})(window);

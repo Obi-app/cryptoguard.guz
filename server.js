@@ -18,6 +18,7 @@ const files = new Map([
   ['/app.js', ['app.js', 'text/javascript; charset=utf-8']],
   ['/results.js', ['results.js', 'text/javascript; charset=utf-8']],
   ['/mirror.js', ['mirror.js', 'text/javascript; charset=utf-8']],
+  ['/destination-check.js', ['destination-check.js', 'text/javascript; charset=utf-8']],
   ['/threat-weather.js', ['threat-weather.js', 'text/javascript; charset=utf-8']],
   ['/privacy-nav.js', ['privacy-nav.js', 'text/javascript; charset=utf-8']],
   ['/schema.js', ['schema.js', 'text/javascript; charset=utf-8']],
@@ -35,7 +36,7 @@ const headers = {
   'X-Frame-Options': 'DENY',
   'Referrer-Policy': 'no-referrer',
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
-  'Content-Security-Policy': "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://en.wikipedia.org https://api.duckduckgo.com; form-action 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'",
+  'Content-Security-Policy': "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https: http: https://cloudflare-dns.com; form-action 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'",
   'Strict-Transport-Security': 'max-age=31536000'
 };
 const server = http.createServer((req, res) => {

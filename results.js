@@ -115,8 +115,9 @@ function renderCards(target, items, emptyText, terms, showSuggest) {
     empty.textContent = emptyText;
     target.appendChild(empty);
     if (showSuggest) renderSuggestions(target);
-    return;
+    return [];
   }
+  const cards = [];
   items.forEach((item) => {
     const article = document.createElement('article');
     article.className = 'result-card';
@@ -131,13 +132,55 @@ function renderCards(target, items, emptyText, terms, showSuggest) {
     h3.appendChild(link);
     const p = document.createElement('p');
     appendHighlighted(p, item.summary, terms);
-    const meta = document.createElement('small');
-    meta.textContent = item.source || 'CryptoGuard';
+    const meta = document.createElement('div');
+    meta.className = 'result-meta';
+    const source = document.createElement('small');
+    source.textContent = item.source || 'CryptoGuard';
+    meta.appendChild(source);
     article.appendChild(h3);
     article.appendChild(p);
     article.appendChild(meta);
     target.appendChild(article);
+    cards.push({ article, meta, href: item.href });
   });
+  return cards;
+}
+
+async function attachDestinationBadges(cards) {
+  const api = window.CryptoGuardDestination;
+  if (!api || !cards || !cards.length) return;
+  await Promise.all(cards.map(async (card) => {
+    if (!card.href || !/^https?:/i.test(card.href)) return;
+    const pending = document.createElement('span');
+    pending.className = 'dest-badge dest-pending';
+    pending.textContent = 'Checking DNS/reachability…';
+    card.meta.appendChild(pending);
+    try {
+      const report = await api.checkDestination(card.href);
+      pending.replaceWith(api.badgeForReport(report));
+    } catch (err) {
+      pending.className = 'dest-badge dest-warn';
+      pending.textContent = 'Check unavailable';
+    }
+  }));
+}
+
+async function runDirectDestinationCheck(query) {
+  const section = $('destSection');
+  const reportBox = $('destReport');
+  const api = window.CryptoGuardDestination;
+  if (!section || !reportBox || !api) return null;
+  if (!api.looksLikeDestination(query)) {
+    section.hidden = true;
+    reportBox.innerHTML = '';
+    return null;
+  }
+  section.hidden = false;
+  reportBox.hidden = false;
+  reportBox.innerHTML = '<h2 id="destHeading">Destination check</h2><p class="dest-summary">Connecting to the destination for DNS and basic reachability…</p>';
+  const report = await api.checkDestination(query);
+  api.renderReport(reportBox, report, 'Destination check (direct)');
+  return report;
 }
 
 async function loadOwnIndex(query) {
@@ -329,12 +372,14 @@ async function runSearch(query) {
   const ownTarget = $('ownResults');
   const webTarget = $('webResults');
   const safeNote = $('safeNote');
+  const destSection = $('destSection');
   const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
 
   if (!query) {
     document.title = 'CryptoGuard Search';
     status.textContent = 'Type a question in CryptoGuard Search.';
     if (safeNote) safeNote.hidden = true;
+    if (destSection) destSection.hidden = true;
     renderCards(ownTarget, [], 'No CryptoGuard matches yet.', terms, true);
     renderCards(webTarget, [], 'No open-internet references yet.', terms, false);
     return;
@@ -342,10 +387,11 @@ async function runSearch(query) {
 
   document.title = (mode === 'ai' ? 'CryptoGuard AI' : 'CryptoGuard Search') + ' — ' + query;
   status.textContent = mode === 'ai'
-    ? `CryptoGuard AI is preparing an on-site answer for “${query}”…`
-    : `Searching CryptoGuard and the open internet for “${query}”…`;
+    ? `CryptoGuard AI is preparing an on-site answer and destination checks for “${query}”…`
+    : `Searching and connecting to open-internet destinations for “${query}”…`;
 
   try {
+    const directCheckPromise = runDirectDestinationCheck(query).catch(() => null);
     const [own, web] = await Promise.all([
       loadOwnIndex(query).catch(() => []),
       loadOpenInternet(query).catch(() => [])
@@ -358,21 +404,32 @@ async function runSearch(query) {
         : '';
     }
 
+    let webCards = [];
     if (mode === 'ai') {
       const aiCard = buildAiSummary(own, web, query);
       renderCards(ownTarget, [aiCard, ...own].slice(0, 7), 'No CryptoGuard matches yet.', terms, !own.length && !web.length);
     } else {
       renderCards(ownTarget, own, 'No matching pages in the CryptoGuard index for this query.', terms, !own.length && !web.length);
     }
-    renderCards(webTarget, web, 'No open-internet references found for this query.', terms, false);
+    webCards = renderCards(webTarget, web, 'No open-internet references found for this query.', terms, false);
 
     const ownCount = mode === 'ai' ? Math.min(own.length + 1, 7) : own.length;
     status.textContent = mode === 'ai'
-      ? `CryptoGuard AI answer for “${query}” · ${ownCount} CryptoGuard card${ownCount === 1 ? '' : 's'}, ${web.length} open-internet reference${web.length === 1 ? '' : 's'}`
-      : `CryptoGuard Search results for “${query}” · ${own.length} on-site, ${web.length} open-internet reference${web.length === 1 ? '' : 's'}`;
+      ? `CryptoGuard AI answer for “${query}” · ${ownCount} CryptoGuard card${ownCount === 1 ? '' : 's'}, ${web.length} open-internet reference${web.length === 1 ? '' : 's'} · checking destinations…`
+      : `CryptoGuard Search results for “${query}” · ${own.length} on-site, ${web.length} open-internet reference${web.length === 1 ? '' : 's'} · checking destinations…`;
+
+    const [directReport] = await Promise.all([
+      directCheckPromise,
+      attachDestinationBadges(webCards)
+    ]);
+
+    status.textContent = mode === 'ai'
+      ? `CryptoGuard AI answer for “${query}” · ${ownCount} CryptoGuard card${ownCount === 1 ? '' : 's'}, ${web.length} open-internet reference${web.length === 1 ? '' : 's'}` + (directReport ? ' · DNS/reachability checked' : '')
+      : `CryptoGuard Search results for “${query}” · ${own.length} on-site, ${web.length} open-internet reference${web.length === 1 ? '' : 's'}` + (directReport || web.length ? ' · DNS/reachability checked' : '');
   } catch (err) {
     status.textContent = 'CryptoGuard Search could not finish that lookup.';
     if (safeNote) safeNote.hidden = true;
+    if (destSection) destSection.hidden = true;
     renderCards(ownTarget, [], 'No CryptoGuard matches yet.', terms, true);
     renderCards(webTarget, [], 'Open-internet references are unavailable right now.', terms, false);
   }

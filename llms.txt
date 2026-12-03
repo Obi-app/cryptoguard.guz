@@ -13,7 +13,8 @@
 CryptoGuard.guz is independent public software with CryptoGuard Search and CryptoGuard AI.
 No account is required. CryptoGuard Search and CryptoGuard AI are free and unlimited on this site.
 The public site is on the open internet. Search keeps results on CryptoGuard.guz and looks up open-internet references from public sources.
-Digital Truth Mirror is an educational checklist before visiting or downloading from open-internet destinations. It is not a live security scan.
+On every search, CryptoGuard connects to listed destinations for DNS and basic reachability. That is not malware or phishing scanning.
+Digital Truth Mirror also connects for DNS/reachability, then shows an educational checklist. It is not a live reputation or malware scan.
 Global Threat Weather™ is a concept preview / illustrative awareness board. It is not live threat intelligence.
 
 ## What it is not

@@ -34,6 +34,10 @@ jobs:
           css_result="$(curl --proto '=https' --proto-redir '=https' --fail --silent --show-error --location --max-redirs 3 --output "$css" --write-out '%{http_code} %{content_type}' "$site/styles.css")"
           [[ "$css_result" == 200\ text/css* ]]
           test -s "$css"
+          for path in legal.html terms.html privacy-public.html software.html results.html mirror.html threat-weather.html destination-check.js; do
+            code="$(curl --proto '=https' --proto-redir '=https' --fail --silent --show-error --location --max-redirs 3 --output /dev/null --write-out '%{http_code}' "$site/$path")"
+            [[ "$code" == "200" ]]
+          done
           for path in server.js package.json README.md privacy-owner.html owner/privacy-owner.html owner/README.md scripts/build-public-site.sh .gitignore; do
             code="$(curl --proto '=https' --proto-redir '=https' --silent --output /dev/null --write-out '%{http_code}' --max-redirs 0 "$site/$path" || true)"
             [[ "$code" == "404" ]]

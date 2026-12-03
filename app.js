@@ -4,7 +4,7 @@ const dialog = $('settingsDialog');
 const defaults = {
   theme: 'system',
   safeSearch: true,
-  newTab: true,
+  newTab: false,
   region: '',
   language: 'en',
   largeText: false,
@@ -57,31 +57,18 @@ function openSettings() {
   dialog.showModal();
 }
 
-function openUrl(url) {
-  window.open(url, prefs.newTab ? '_blank' : '_self', 'noopener,noreferrer');
+function cryptoguardResultsUrl(q, mode) {
+  const params = new URLSearchParams({ q });
+  if (mode === 'ai') params.set('mode', 'ai');
+  return 'results.html?' + params.toString();
 }
 
-function webSearchUrl(q) {
-  const params = new URLSearchParams({ q, safe: prefs.safeSearch ? 'active' : 'off' });
-  if (prefs.region) params.set('kl', prefs.region);
-  return 'https://duckduckgo.com/?' + params.toString();
-}
-
-function aiHelpUrl(q) {
-  const params = new URLSearchParams({ q, ia: 'chat' });
-  return 'https://duckduckgo.com/?' + params.toString();
-}
-
-function runWebSearch(q) {
+function goToResults(q, mode) {
   const query = (q || '').trim();
   if (!query) return;
-  openUrl(webSearchUrl(query));
-}
-
-function runAiHelp(q) {
-  const query = (q || '').trim();
-  if (!query) return;
-  openUrl(aiHelpUrl(query));
+  const url = cryptoguardResultsUrl(query, mode);
+  if (prefs.newTab) window.open(url, '_blank', 'noopener,noreferrer');
+  else location.assign(url);
 }
 
 $('openSettings').addEventListener('click', openSettings);
@@ -110,7 +97,7 @@ $('resetSettings').addEventListener('click', () => {
 
 $('searchForm').addEventListener('submit', (e) => {
   e.preventDefault();
-  runWebSearch($('query').value);
+  goToResults($('query').value, 'search');
 });
 
 $('askAi').addEventListener('click', () => {
@@ -120,15 +107,14 @@ $('askAi').addEventListener('click', () => {
     toast('Type a question, then choose CryptoGuard AI.');
     return;
   }
-  runAiHelp(q);
+  goToResults(q, 'ai');
 });
 
 document.querySelectorAll('[data-query]').forEach((b) => {
   b.addEventListener('click', () => {
     const q = b.dataset.query || '';
     $('query').value = q;
-    if (prefs.aiHelp) runAiHelp(q);
-    else runWebSearch(q);
+    goToResults(q, prefs.aiHelp ? 'ai' : 'search');
   });
 });
 

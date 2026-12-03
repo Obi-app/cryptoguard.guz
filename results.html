@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="CryptoGuard Search results — independent results on CryptoGuard.guz.">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#e7f7ff">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://en.wikipedia.org; form-action 'self'; base-uri 'none'; object-src 'none'">
+<title>CryptoGuard Search</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="results-page" id="top">
+<header class="topbar">
+  <a class="brand" href="./" aria-label="CryptoGuard.guz home">
+    <img class="mark" src="logo.svg" width="38" height="38" alt="">
+    <span class="brand-text">CryptoGuard<span class="brand-suffix">.guz</span></span>
+  </a>
+  <nav class="nav" aria-label="Main navigation">
+    <a href="./#explore">Explore</a><a href="./#security">Security</a><a href="./#about">About</a>
+    <a class="settings-trigger" href="./">Home</a>
+  </nav>
+</header>
+<main class="results-main">
+  <form class="searchbox results-search" id="searchForm" role="search" action="results.html" method="get">
+    <span class="search-brand" aria-hidden="true">
+      <img src="logo.svg" width="34" height="34" alt="">
+      <span class="search-product">CryptoGuard Search</span>
+    </span>
+    <input id="query" name="q" type="search" placeholder="Search with CryptoGuard" aria-label="Search with CryptoGuard" required>
+    <div class="search-actions">
+      <button type="submit">Search</button>
+      <button type="button" class="ask-ai" id="askAi" aria-label="CryptoGuard AI">CryptoGuard AI</button>
+    </div>
+  </form>
+  <p class="results-status" id="status" role="status">Searching…</p>
+  <section class="results-section" aria-labelledby="ownHeading">
+    <h2 id="ownHeading">From CryptoGuard</h2>
+    <div class="results-list" id="ownResults"></div>
+  </section>
+  <section class="results-section" aria-labelledby="webHeading">
+    <h2 id="webHeading">Open-web references</h2>
+    <p class="results-note">These references are shown inside CryptoGuard Search. They come from open Wikipedia summaries, not from another search brand’s results page.</p>
+    <div class="results-list" id="webResults"></div>
+  </section>
+</main>
+<footer><span>© 2026 CryptoGuard.guz. Independent project.</span><span>CryptoGuard Search · On-site results</span></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="results.js"></script>
+</body>
+</html>

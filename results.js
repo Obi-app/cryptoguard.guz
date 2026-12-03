@@ -5,6 +5,36 @@ const params = new URLSearchParams(location.search);
 const initialQuery = (params.get('q') || '').trim();
 const mode = (params.get('mode') || 'search').toLowerCase();
 
+const SUGGESTIONS = [
+  { label: 'Crypto security', q: 'crypto security basics' },
+  { label: 'Online privacy', q: 'how to protect my privacy online' },
+  { label: 'Blockchain learning', q: 'blockchain education for beginners' }
+];
+
+/** Limited title/snippet filter used when Safe Search preference is on — not a full web filter. */
+const SAFE_BLOCK = /\b(porn|xxx|nsfw|hentai|nude|nudity|erotica|sex tape|onlyfans)\b/i;
+
+let prefs = {
+  theme: 'system',
+  safeSearch: true,
+  largeText: false,
+  reducedMotion: false
+};
+
+function loadPrefs() {
+  try {
+    const saved = localStorage.getItem('cryptoguard-public-settings');
+    if (saved) prefs = { ...prefs, ...JSON.parse(saved) };
+  } catch (e) { /* keep defaults */ }
+}
+
+function applyPrefs() {
+  const dark = prefs.theme === 'dark' || (prefs.theme === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  document.body.classList.toggle('dark', !!dark);
+  document.body.classList.toggle('reduced-motion', !!prefs.reducedMotion);
+  if (prefs.largeText) document.body.style.fontSize = '17px';
+}
+
 function toast(msg) {
   const el = $('toast');
   if (!el) return;
@@ -13,25 +43,78 @@ function toast(msg) {
   setTimeout(() => el.classList.remove('show'), 2200);
 }
 
-function scoreEntry(entry, terms) {
-  const hay = `${entry.title} ${entry.summary} ${(entry.tags || []).join(' ')}`.toLowerCase();
+function scoreEntry(entry, terms, phrase) {
+  const title = entry.title.toLowerCase();
+  const tags = (entry.tags || []).map((t) => t.toLowerCase());
+  const summary = (entry.summary || '').toLowerCase();
+  const hay = `${title} ${summary} ${tags.join(' ')}`;
   let score = 0;
+  if (phrase && title.includes(phrase)) score += 12;
+  else if (phrase && hay.includes(phrase)) score += 6;
   terms.forEach((term) => {
     if (!term) return;
-    if (entry.title.toLowerCase().includes(term)) score += 5;
-    if ((entry.tags || []).some((t) => t.toLowerCase().includes(term))) score += 3;
-    if (hay.includes(term)) score += 1;
+    if (title === term) score += 10;
+    else if (title.startsWith(term)) score += 7;
+    else if (title.includes(term)) score += 5;
+    if (tags.some((t) => t === term || t.includes(term))) score += 3;
+    if (summary.includes(term)) score += 1;
   });
   return score;
 }
 
-function renderCards(target, items, emptyText) {
+function appendHighlighted(parent, text, terms) {
+  const usable = terms.filter((t) => t && t.length > 1).sort((a, b) => b.length - a.length);
+  if (!usable.length) {
+    parent.textContent = text;
+    return;
+  }
+  const pattern = new RegExp('(' + usable.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'gi');
+  const parts = String(text).split(pattern);
+  parts.forEach((part) => {
+    if (!part) return;
+    if (usable.some((t) => part.toLowerCase() === t.toLowerCase())) {
+      const mark = document.createElement('mark');
+      mark.className = 'hit';
+      mark.textContent = part;
+      parent.appendChild(mark);
+    } else {
+      parent.appendChild(document.createTextNode(part));
+    }
+  });
+}
+
+function renderSuggestions(target) {
+  const wrap = document.createElement('div');
+  wrap.className = 'results-suggest';
+  const label = document.createElement('p');
+  label.className = 'results-empty';
+  label.textContent = 'Try a starting topic:';
+  wrap.appendChild(label);
+  const row = document.createElement('div');
+  row.className = 'quick results-suggest-row';
+  SUGGESTIONS.forEach((item) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.textContent = item.label;
+    btn.addEventListener('click', () => {
+      const next = new URL('results.html', location.href);
+      next.searchParams.set('q', item.q);
+      location.assign(next.pathname + next.search);
+    });
+    row.appendChild(btn);
+  });
+  wrap.appendChild(row);
+  target.appendChild(wrap);
+}
+
+function renderCards(target, items, emptyText, terms, showSuggest) {
   target.innerHTML = '';
   if (!items.length) {
     const empty = document.createElement('p');
     empty.className = 'results-empty';
     empty.textContent = emptyText;
     target.appendChild(empty);
+    if (showSuggest) renderSuggestions(target);
     return;
   }
   items.forEach((item) => {
@@ -40,14 +123,14 @@ function renderCards(target, items, emptyText) {
     const h3 = document.createElement('h3');
     const link = document.createElement('a');
     link.href = item.href;
-    link.textContent = item.title;
+    appendHighlighted(link, item.title, terms);
     if (/^https?:/i.test(item.href)) {
       link.rel = 'noopener noreferrer';
       link.target = '_blank';
     }
     h3.appendChild(link);
     const p = document.createElement('p');
-    p.textContent = item.summary;
+    appendHighlighted(p, item.summary, terms);
     const meta = document.createElement('small');
     meta.textContent = item.source || 'CryptoGuard';
     article.appendChild(h3);
@@ -61,11 +144,12 @@ async function loadOwnIndex(query) {
   const res = await fetch('search-index.json', { credentials: 'same-origin' });
   if (!res.ok) throw new Error('Could not load CryptoGuard index');
   const index = await res.json();
-  const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
+  const phrase = query.toLowerCase().trim();
+  const terms = phrase.split(/\s+/).filter(Boolean);
   return index
-    .map((entry) => ({ entry, score: scoreEntry(entry, terms) }))
+    .map((entry) => ({ entry, score: scoreEntry(entry, terms, phrase) }))
     .filter((row) => row.score > 0)
-    .sort((a, b) => b.score - a.score)
+    .sort((a, b) => b.score - a.score || a.entry.title.localeCompare(b.entry.title))
     .slice(0, 8)
     .map((row) => ({
       title: row.entry.title,
@@ -88,11 +172,17 @@ async function wikipediaSummary(title) {
   };
 }
 
+function passesSafeSearch(item) {
+  if (!prefs.safeSearch) return true;
+  const blob = `${item.title || ''} ${item.summary || ''}`;
+  return !SAFE_BLOCK.test(blob);
+}
+
 async function loadOpenWeb(query) {
   const url = 'https://en.wikipedia.org/w/api.php?' + new URLSearchParams({
     action: 'opensearch',
     search: query,
-    limit: '6',
+    limit: '8',
     namespace: '0',
     format: 'json',
     origin: '*'
@@ -101,48 +191,77 @@ async function loadOpenWeb(query) {
   if (!res.ok) throw new Error('Open-web lookup failed');
   const data = await res.json();
   const titles = data[1] || [];
-  const summaries = await Promise.all(titles.slice(0, 6).map((title) => wikipediaSummary(title)));
-  return summaries.filter(Boolean);
+  const summaries = await Promise.all(titles.slice(0, 8).map((title) => wikipediaSummary(title)));
+  const cleaned = summaries.filter(Boolean).filter(passesSafeSearch).slice(0, 6);
+  return cleaned;
+}
+
+function buildAiSummary(own, web, query) {
+  const bits = [];
+  if (own[0]) bits.push(own[0].summary);
+  if (web[0] && (!own[0] || web[0].summary !== own[0].summary)) bits.push(web[0].summary);
+  const body = bits.length
+    ? bits.join(' ')
+    : 'CryptoGuard AI could not find matching CryptoGuard index pages or open references for that question yet.';
+  return {
+    title: 'CryptoGuard AI summary',
+    summary: `On-site answer for “${query}”: ${body}`,
+    href: (own[0] && own[0].href) || (web[0] && web[0].href) || './',
+    source: 'CryptoGuard AI · on-site (index + open references)'
+  };
 }
 
 async function runSearch(query) {
   const status = $('status');
   const ownTarget = $('ownResults');
   const webTarget = $('webResults');
+  const safeNote = $('safeNote');
+  const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
+
   if (!query) {
+    document.title = 'CryptoGuard Search';
     status.textContent = 'Type a question in CryptoGuard Search.';
-    renderCards(ownTarget, [], 'No CryptoGuard matches yet.');
-    renderCards(webTarget, [], 'No open-web references yet.');
+    if (safeNote) safeNote.hidden = true;
+    renderCards(ownTarget, [], 'No CryptoGuard matches yet.', terms, true);
+    renderCards(webTarget, [], 'No open-web references yet.', terms, false);
     return;
   }
+
+  document.title = (mode === 'ai' ? 'CryptoGuard AI' : 'CryptoGuard Search') + ' — ' + query;
   status.textContent = mode === 'ai'
     ? `CryptoGuard AI is preparing an on-site answer for “${query}”…`
-    : `CryptoGuard Search results for “${query}”`;
+    : `Searching CryptoGuard and open references for “${query}”…`;
+
   try {
     const [own, web] = await Promise.all([
       loadOwnIndex(query).catch(() => []),
       loadOpenWeb(query).catch(() => [])
     ]);
-    if (mode === 'ai' && (own[0] || web[0])) {
-      const top = own[0] || web[0];
-      const aiCard = {
-        title: 'CryptoGuard AI summary',
-        summary: top.summary,
-        href: top.href,
-        source: 'CryptoGuard AI · on-site'
-      };
-      renderCards(ownTarget, [aiCard, ...own.filter((item) => item !== top)].slice(0, 6), 'No CryptoGuard matches yet.');
-    } else {
-      renderCards(ownTarget, own, 'No matching pages in the CryptoGuard index for this query.');
+
+    if (safeNote) {
+      safeNote.hidden = !prefs.safeSearch;
+      safeNote.textContent = prefs.safeSearch
+        ? 'Safe Search preference is on: CryptoGuard hides open-web titles that match a small explicit-term list. This is not a full web Safe Search filter.'
+        : '';
     }
-    renderCards(webTarget, web, 'No open-web references found for this query.');
+
+    if (mode === 'ai') {
+      const aiCard = buildAiSummary(own, web, query);
+      renderCards(ownTarget, [aiCard, ...own].slice(0, 7), 'No CryptoGuard matches yet.', terms, !own.length && !web.length);
+    } else {
+      renderCards(ownTarget, own, 'No matching pages in the CryptoGuard index for this query.', terms, !own.length && !web.length);
+    }
+    renderCards(webTarget, web, 'No open-web references found for this query.', terms, false);
+
+    const ownCount = mode === 'ai' ? Math.min(own.length + 1, 7) : own.length;
     status.textContent = mode === 'ai'
-      ? `CryptoGuard AI answer for “${query}”`
-      : `CryptoGuard Search results for “${query}”`;
+      ? `CryptoGuard AI answer for “${query}” · ${ownCount} CryptoGuard card${ownCount === 1 ? '' : 's'}, ${web.length} open reference${web.length === 1 ? '' : 's'}`
+      : `CryptoGuard Search results for “${query}” · ${own.length} on-site, ${web.length} open reference${web.length === 1 ? '' : 's'}`;
   } catch (err) {
     status.textContent = 'CryptoGuard Search could not finish that lookup.';
-    renderCards(ownTarget, [], 'No CryptoGuard matches yet.');
-    renderCards(webTarget, [], 'Open-web references are unavailable right now.');
+    if (safeNote) safeNote.hidden = true;
+    renderCards(ownTarget, [], 'No CryptoGuard matches yet.', terms, true);
+    renderCards(webTarget, [], 'Open-web references are unavailable right now.', terms, false);
   }
 }
 
@@ -169,14 +288,6 @@ $('askAi').addEventListener('click', () => {
   location.assign(next.pathname + next.search);
 });
 
-try {
-  const saved = localStorage.getItem('cryptoguard-public-settings');
-  if (saved) {
-    const prefs = JSON.parse(saved);
-    const dark = prefs.theme === 'dark' || (prefs.theme === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
-    document.body.classList.toggle('dark', !!dark);
-    if (prefs.largeText) document.body.style.fontSize = '17px';
-  }
-} catch (e) { /* ignore */ }
-
+loadPrefs();
+applyPrefs();
 runSearch(initialQuery);

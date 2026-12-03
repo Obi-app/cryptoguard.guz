@@ -73,8 +73,8 @@
   },
   {
     "title": "Safe Search preference",
-    "summary": "Safe Search is a preference stored on this device for how CryptoGuard Search presents open-web references when available.",
-    "tags": ["safe search", "filter", "family", "settings"],
+    "summary": "When Safe Search is on, CryptoGuard hides open-web titles that match a small explicit-term list. It is a preference, not a full web Safe Search filter.",
+    "tags": ["safe search", "filter", "family", "settings", "explicit"],
     "href": "./#explore"
   },
   {
@@ -82,5 +82,23 @@
     "summary": "CryptoGuard.guz does not require an account, paid plan, or usage caps for CryptoGuard Search or CryptoGuard AI on this homepage.",
     "tags": ["free", "unlimited", "pricing", "account"],
     "href": "./#free-unlimited"
+  },
+  {
+    "title": "Two-factor authentication basics",
+    "summary": "Add a second check beyond your password — an authenticator app or security key is usually stronger than SMS codes alone.",
+    "tags": ["2fa", "mfa", "authentication", "security", "password"],
+    "href": "./results.html?q=two-factor%20authentication"
+  },
+  {
+    "title": "HTTPS and site safety habits",
+    "summary": "Prefer https links, check the real domain before signing in, and avoid installing unknown browser extensions that can read your pages.",
+    "tags": ["https", "phishing", "browser", "safety", "privacy"],
+    "href": "./results.html?q=https%20safety"
+  },
+  {
+    "title": "Reduced motion preference",
+    "summary": "CryptoGuard can limit animated transitions from Settings, and also respects your device’s reduced-motion preference when available.",
+    "tags": ["accessibility", "motion", "settings", "a11y"],
+    "href": "./#explore"
   }
 ]

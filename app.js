@@ -24,6 +24,7 @@ function loadPrefs() {
 function applyPrefs() {
   const dark = prefs.theme === 'dark' || (prefs.theme === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
   document.body.classList.toggle('dark', dark);
+  document.body.classList.toggle('reduced-motion', !!prefs.reducedMotion);
   document.body.style.fontSize = prefs.largeText ? '17px' : '15px';
   document.documentElement.style.scrollBehavior = prefs.reducedMotion ? 'auto' : 'smooth';
 }

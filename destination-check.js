@@ -161,8 +161,8 @@
   function badgeForReport(report) {
     const span = document.createElement('span');
     span.className = 'dest-badge dest-' + (report && report.ok ? 'ok' : 'warn');
-    span.textContent = report && report.ok ? 'Destination checked' : 'Destination warnings';
-    span.title = report && report.summary ? report.summary : 'Destination check';
+    span.textContent = report && report.ok ? 'DNS/reachability OK' : 'DNS/reachability warnings';
+    span.title = (report && report.summary ? report.summary + ' ' : '') + 'Basic DNS and reachability only — not a malware scan.';
     return span;
   }
 

@@ -153,7 +153,7 @@ async function attachDestinationBadges(cards) {
     if (!card.href || !/^https?:/i.test(card.href)) return;
     const pending = document.createElement('span');
     pending.className = 'dest-badge dest-pending';
-    pending.textContent = 'Checking destination…';
+    pending.textContent = 'Checking DNS/reachability…';
     card.meta.appendChild(pending);
     try {
       const report = await api.checkDestination(card.href);
@@ -424,8 +424,8 @@ async function runSearch(query) {
     ]);
 
     status.textContent = mode === 'ai'
-      ? `CryptoGuard AI answer for “${query}” · ${ownCount} CryptoGuard card${ownCount === 1 ? '' : 's'}, ${web.length} open-internet reference${web.length === 1 ? '' : 's'}` + (directReport ? ' · destination checked' : '')
-      : `CryptoGuard Search results for “${query}” · ${own.length} on-site, ${web.length} open-internet reference${web.length === 1 ? '' : 's'}` + (directReport ? ' · destination checked' : ' · destinations checked');
+      ? `CryptoGuard AI answer for “${query}” · ${ownCount} CryptoGuard card${ownCount === 1 ? '' : 's'}, ${web.length} open-internet reference${web.length === 1 ? '' : 's'}` + (directReport ? ' · DNS/reachability checked' : '')
+      : `CryptoGuard Search results for “${query}” · ${own.length} on-site, ${web.length} open-internet reference${web.length === 1 ? '' : 's'}` + (directReport || web.length ? ' · DNS/reachability checked' : '');
   } catch (err) {
     status.textContent = 'CryptoGuard Search could not finish that lookup.';
     if (safeNote) safeNote.hidden = true;

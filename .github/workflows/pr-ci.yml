@@ -30,7 +30,7 @@ jobs:
       - name: Verify required public pages are packaged
         run: |
           set -euo pipefail
-          for f in index.html results.html legal.html terms.html privacy-public.html destination-check.js styles.css; do
+          for f in index.html results.html legal.html terms.html privacy-public.html software.html mirror.html threat-weather.html destination-check.js styles.css; do
             test -f "_site/$f"
             echo "packaged $f"
           done

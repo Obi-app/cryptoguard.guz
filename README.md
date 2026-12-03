@@ -1,4 +1,4 @@
-# CryptoGuard.GUZ homepage
+# CryptoGuard.guz homepage
 
 Public search homepage: https://obi-app.github.io/cryptoguard.guz/
 

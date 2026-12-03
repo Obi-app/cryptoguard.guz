@@ -28,7 +28,7 @@ jobs:
           trap 'rm -f "$html" "$headers" "$css"' EXIT
           page_result="$(curl --proto '=https' --proto-redir '=https' --fail --silent --show-error --location --max-redirs 3 --dump-header "$headers" --output "$html" --write-out '%{http_code} %{url_effective}' "$site/")"
           [[ "$page_result" == "200 $site/" ]]
-          grep -Fq 'CryptoGuard.GUZ' "$html"
+          grep -Fq 'CryptoGuard.guz' "$html"
           grep -Fq 'Content-Security-Policy' "$html"
           grep -Eiq '^strict-transport-security:' "$headers"
           css_result="$(curl --proto '=https' --proto-redir '=https' --fail --silent --show-error --location --max-redirs 3 --output "$css" --write-out '%{http_code} %{content_type}' "$site/styles.css")"

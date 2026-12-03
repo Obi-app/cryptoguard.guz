@@ -22,6 +22,7 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body class="results-page" id="top">
+<a class="skip-link" href="#main">Skip to results</a>
 <header class="topbar">
   <a class="brand" href="./" aria-label="CryptoGuard.guz home">
     <img class="mark" src="logo.svg" width="38" height="38" alt="">
@@ -32,19 +33,20 @@
     <a class="nav-home" href="./">Home</a>
   </nav>
 </header>
-<main class="results-main">
+<main class="results-main" id="main" tabindex="-1">
   <form class="searchbox results-search" id="searchForm" role="search" action="results.html" method="get">
     <span class="search-brand" aria-hidden="true">
       <img src="logo.svg" width="34" height="34" alt="">
       <span class="search-product">CryptoGuard Search</span>
     </span>
-    <input id="query" name="q" type="search" placeholder="Search with CryptoGuard" aria-label="Search with CryptoGuard" required>
+    <input id="query" name="q" type="search" placeholder="Search with CryptoGuard" aria-label="Search with CryptoGuard" autocomplete="off" required>
     <div class="search-actions">
       <button type="submit">Search</button>
       <button type="button" class="ask-ai" id="askAi" aria-label="CryptoGuard AI">CryptoGuard AI</button>
     </div>
   </form>
-  <p class="results-status" id="status" role="status">Searching…</p>
+  <p class="results-status" id="status" role="status" aria-live="polite">Searching…</p>
+  <p class="results-note safe-note" id="safeNote" hidden></p>
   <section class="results-section" aria-labelledby="ownHeading">
     <h2 id="ownHeading">From CryptoGuard</h2>
     <div class="results-list" id="ownResults"></div>

@@ -13,10 +13,12 @@ allow=(
   privacy-public.html
   software.html
   mirror.html
+  threat-weather.html
   404.html
   app.js
   results.js
   mirror.js
+  threat-weather.js
   privacy-nav.js
   schema.js
   styles.css

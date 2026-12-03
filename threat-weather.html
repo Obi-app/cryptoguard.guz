@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="CryptoGuard Global Threat Weather™ — illustrative cybersecurity awareness dashboard. Concept preview, not live threat data.">
+<meta name="robots" content="index,follow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#e7f7ff">
+<link rel="canonical" href="https://obi-app.github.io/cryptoguard.guz/threat-weather.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CryptoGuard.guz">
+<meta property="og:title" content="CryptoGuard.guz — Global Threat Weather™">
+<meta property="og:description" content="Illustrative global cyber awareness board for CryptoGuard.guz. Concept preview — not live threat intelligence.">
+<meta property="og:url" content="https://obi-app.github.io/cryptoguard.guz/threat-weather.html">
+<meta property="og:image" content="https://obi-app.github.io/cryptoguard.guz/og-image.png">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; form-action 'self'; base-uri 'none'; object-src 'none'">
+<title>CryptoGuard.guz — Global Threat Weather™</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="logo.svg">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body id="top" class="weather-page">
+<a class="skip-link" href="#main">Skip to Threat Weather</a>
+<header class="topbar">
+  <a class="brand" href="threat-weather.html" aria-label="CryptoGuard Global Threat Weather">
+    <img class="mark" src="logo.svg" width="38" height="38" alt="">
+    <span class="brand-text">CryptoGuard<span class="brand-suffix">.guz</span></span>
+  </a>
+  <nav class="nav" aria-label="Main navigation">
+    <a href="./#explore">Explore</a><a href="./#security">Security</a><a href="mirror.html">Truth Mirror</a><a href="privacy.html">Privacy</a><a href="software.html">Software</a>
+    <a class="nav-home" href="./">Home</a>
+  </nav>
+</header>
+<main id="main" tabindex="-1">
+<section class="section privacy-hero weather-hero">
+  <div class="section-head">
+    <p class="eyebrow software-eyebrow">● GLOBAL THREAT WEATHER™ · CONCEPT PREVIEW</p>
+    <h1>Global Cyber Intelligence</h1>
+    <p>An illustrative awareness board for CryptoGuard.guz. Filter sample themes by region and category — this is <strong>not live threat data</strong>.</p>
+  </div>
+  <p class="weather-banner" role="status">Illustrative dashboard — not live threat intelligence. CryptoGuard does not run Guardian threat detection here and does not label countries or websites as dangerous without supporting evidence from a connected source.</p>
+</section>
+
+<section class="section weather-board">
+  <div class="weather-toolbar">
+    <label>Region
+      <select id="weatherRegion" aria-label="Filter by region">
+        <option value="all">All regions</option>
+        <option value="global">Global</option>
+        <option value="north-america">North America</option>
+        <option value="europe">Europe</option>
+        <option value="asia">Asia</option>
+      </select>
+    </label>
+    <label>Threat category
+      <select id="weatherCategory" aria-label="Filter by threat category">
+        <option value="all">All categories</option>
+        <option value="phishing">Phishing</option>
+        <option value="malware">Malware</option>
+        <option value="ransomware">Ransomware</option>
+        <option value="suspicious-domains">Suspicious domains</option>
+        <option value="crypto-scams">Crypto scams</option>
+      </select>
+    </label>
+    <p class="weather-toolbar-note"><span id="weatherCount">0</span> illustrative samples shown</p>
+  </div>
+
+  <div class="weather-grid">
+    <div class="weather-map-card">
+      <div class="weather-map-head">
+        <h2>Global Threat Map</h2>
+        <p>Sample markers for education only. Click a marker to highlight its report.</p>
+      </div>
+      <div class="weather-map" role="img" aria-label="Illustrative world map with sample threat markers">
+        <svg class="weather-map-svg" viewBox="0 0 800 420" aria-hidden="true">
+          <defs>
+            <linearGradient id="ocean" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#d9f1ff"/>
+              <stop offset="100%" stop-color="#eef9f1"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="420" rx="24" fill="url(#ocean)"/>
+          <!-- Simplified landmass silhouettes -->
+          <path fill="#b7d7c8" d="M90 120c40-35 95-40 140-18 35 16 48 40 42 70-10 48-55 70-105 66-52-4-90-40-77-118z"/>
+          <path fill="#a9cfbe" d="M250 95c55-20 110-10 145 28 28 30 20 75-18 98-48 28-120 10-150-30-28-38-10-78 23-96z"/>
+          <path fill="#b7d7c8" d="M430 110c70-30 150-20 200 25 40 36 48 90 10 125-55 50-150 45-210 5-48-32-55-95 0-155z"/>
+          <path fill="#9fc9b6" d="M620 210c45-10 90 10 105 55 12 38-10 75-55 85-48 10-95-15-105-55-12-42 18-75 55-85z"/>
+          <path fill="#b7d7c8" d="M140 260c55-5 95 25 100 70 4 42-30 75-80 78-55 4-100-30-95-75 4-40 35-68 75-73z"/>
+        </svg>
+        <div class="weather-markers" id="weatherMarkers"></div>
+      </div>
+      <div class="weather-stat-row" aria-label="Illustrative placeholders">
+        <div><span>Events analyzed</span><strong>Illustrative</strong></div>
+        <div><span>Threat indicators</span><strong>Sample board</strong></div>
+        <div><span>Open alerts</span><strong>Not live</strong></div>
+        <div><span>System alerts</span><strong>Concept only</strong></div>
+      </div>
+    </div>
+
+    <aside class="weather-side">
+      <div class="weather-panel">
+        <h2>Live Threat Alerts</h2>
+        <p class="weather-muted">Placeholder list for future connected sources. Today these rows are illustrative samples with timestamps for transparency practice.</p>
+        <div id="weatherAlerts" class="weather-alerts"></div>
+        <p id="weatherEmpty" class="weather-muted" hidden>No illustrative samples match these filters.</p>
+      </div>
+      <div class="weather-panel">
+        <h2>Country Risk Overview</h2>
+        <p class="weather-muted">Counts below are sample-card totals for the current filters — not a danger rating.</p>
+        <div id="weatherOverview" class="weather-overview"></div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="weather-lower cards">
+    <article class="tile">
+      <div class="tile-icon" aria-hidden="true">▤</div>
+      <h3>Threat Categories</h3>
+      <p>Phishing, malware, ransomware, suspicious domains, and crypto scams — used here as educational filters.</p>
+    </article>
+    <article class="tile">
+      <div class="tile-icon" aria-hidden="true">◇</div>
+      <h3>Phishing reports</h3>
+      <p>Awaiting data source. CryptoGuard.guz does not claim a live phishing feed on this page.</p>
+    </article>
+    <article class="tile">
+      <div class="tile-icon" aria-hidden="true">◎</div>
+      <h3>Regions monitored</h3>
+      <p>Awaiting data source. Regional chips above only filter illustrative samples.</p>
+    </article>
+    <article class="tile">
+      <div class="tile-icon" aria-hidden="true">✦</div>
+      <h3>Safety recommendations</h3>
+      <p>Verify domains independently, avoid urgent payment pressure, and use Digital Truth Mirror before downloads.</p>
+      <a href="mirror.html">Open Truth Mirror →</a>
+    </article>
+  </div>
+
+  <div class="about-panel software-panel weather-limits">
+    <h2>Honest limits</h2>
+    <ul>
+      <li>Global Threat Weather™ on CryptoGuard.guz is a <strong>concept preview</strong>.</li>
+      <li>It does <strong>not</strong> provide live threat intelligence, malware scanning, or Guardian protection.</li>
+      <li>Sample markers and alerts are educational placeholders with illustrative timestamps.</li>
+      <li>CryptoGuard will not label a country or website as dangerous here without supporting evidence from a connected source.</li>
+    </ul>
+  </div>
+</section>
+</main>
+<footer>
+  <span>© 2026 CryptoGuard.guz. Public free software.</span>
+  <span><a href="./">Home</a> · <a href="mirror.html">Truth Mirror</a> · <a href="software.html">Software</a></span>
+</footer>
+<script src="threat-weather.js"></script>
+</body>
+</html>

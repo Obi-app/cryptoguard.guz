@@ -60,6 +60,45 @@ body.dark .mirror-panel{background:#17394b;border-color:#315568}
 body.dark .mirror-form input,body.dark .mirror-form select,body.dark .mirror-result{background:#102d3d;color:var(--ink);border-color:#315568}
 body.dark .mirror-form label,body.dark .mirror-result ul{color:var(--muted)}
 @media(max-width:720px){.mirror-form{grid-template-columns:1fr}.mirror-form button{grid-column:auto}}
+.weather-hero{margin-bottom:0}
+.weather-banner{max-width:900px;margin:0 auto 8px;padding:12px 14px;border-radius:14px;border:1px solid #c8efd3;background:linear-gradient(110deg,#e8faf0,#e7f6ff);color:#1d5f3d;font-size:13px}
+.weather-board{margin-top:28px}
+.weather-toolbar{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin-bottom:18px}
+.weather-toolbar label{font-size:13px;font-weight:700;color:#34576a}
+.weather-toolbar select{display:block;margin-top:6px;border:1px solid #c9e0e8;border-radius:11px;padding:10px 12px;background:#fff;color:var(--ink);min-width:180px}
+.weather-toolbar-note{margin:0 0 4px auto;color:var(--muted);font-size:13px}
+.weather-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,.9fr);gap:16px}
+.weather-map-card,.weather-panel{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 8px 25px rgba(25,88,116,.05)}
+.weather-map-head h2,.weather-panel h2{margin:0 0 6px;font-size:18px}
+.weather-map-head p,.weather-muted{margin:0;color:var(--muted);font-size:13px}
+.weather-map{position:relative;margin-top:14px;border-radius:18px;overflow:hidden;border:1px solid #cfe4ef;background:#e7f7ff;min-height:280px}
+.weather-map-svg{display:block;width:100%;height:auto}
+.weather-markers{position:absolute;inset:0}
+.weather-marker{position:absolute;width:16px;height:16px;border:0;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 35% 35%,#7ef0a5,#1686c9 55%,#086ba9);box-shadow:0 0 0 5px rgba(22,134,201,.18);cursor:pointer}
+.weather-marker:focus-visible{outline:3px solid #1686c9;outline-offset:3px}
+.weather-stat-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.weather-stat-row div{background:#f3fbff;border:1px solid #d7eaf3;border-radius:14px;padding:10px 12px}
+.weather-stat-row span{display:block;font-size:11px;color:var(--muted)}
+.weather-stat-row strong{display:block;margin-top:4px;font-size:13px}
+.weather-side{display:grid;gap:16px;align-content:start}
+.weather-alerts{display:grid;gap:10px;margin-top:12px;max-height:360px;overflow:auto}
+.weather-alert{border:1px solid var(--line);border-radius:14px;padding:12px;background:#f8fcff;cursor:pointer}
+.weather-alert.is-active{border-color:#1686c9;box-shadow:0 0 0 2px rgba(22,134,201,.15)}
+.weather-alert-top{display:flex;justify-content:space-between;gap:10px;align-items:start}
+.weather-alert-top strong{font-size:14px}
+.weather-pill{flex:none;font-size:11px;font-weight:700;color:#14633a;background:#e5f8eb;border:1px solid #c8efd3;border-radius:999px;padding:3px 8px}
+.weather-alert p{margin:8px 0;color:var(--muted);font-size:13px}
+.weather-alert small{color:#7a93a3}
+.weather-overview{display:grid;gap:8px;margin-top:12px}
+.weather-overview-row{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:12px;background:#f3fbff;border:1px solid #d7eaf3}
+.weather-lower{margin-top:18px}
+.weather-limits{margin-top:28px}
+body.dark .weather-banner{background:#17394b;border-color:#315568;color:#b7dcc8}
+body.dark .weather-toolbar label{color:#cce3ed}
+body.dark .weather-toolbar select,body.dark .weather-map-card,body.dark .weather-panel,body.dark .weather-alert,body.dark .weather-stat-row div,body.dark .weather-overview-row{background:#17394b;border-color:#315568;color:var(--ink)}
+body.dark .weather-map{background:#102d3d;border-color:#315568}
+body.dark .weather-pill{background:#1d4d3a;border-color:#2f6b52;color:#d7f5e4}
+@media(max-width:900px){.weather-grid{grid-template-columns:1fr}.weather-stat-row{grid-template-columns:1fr 1fr}.weather-toolbar-note{margin-left:0}}
 .software-eyebrow{margin:0 auto 14px}.software-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:8px auto 0;max-width:640px}
 .software-primary,.software-secondary{display:inline-flex;align-items:center;justify-content:center;border-radius:12px;padding:12px 18px;font-weight:750;text-decoration:none}
 .software-primary{color:#fff;background:linear-gradient(110deg,var(--blue),var(--green))}

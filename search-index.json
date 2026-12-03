@@ -43,9 +43,15 @@
   },
   {
     "title": "Digital Truth Mirror",
-    "summary": "Educational checklist before you visit a website or download a file from the open internet. Not a live malware or phishing scan. Opened from the CryptoGuard logo and before leaving for open-internet destinations.",
+    "summary": "Educational checklist before you visit a website or download a file from the open internet. Not a live malware or phishing scan. Used before leaving for open-internet destinations.",
     "tags": ["truth mirror", "download", "checklist", "safety", "education"],
     "href": "./mirror.html"
+  },
+  {
+    "title": "Global Threat Weather",
+    "summary": "CryptoGuard Global Threat Weather™ concept preview: illustrative map, filters, and sample awareness cards. Not live threat intelligence and not Guardian protection.",
+    "tags": ["threat weather", "map", "phishing", "malware", "awareness", "illustrative"],
+    "href": "./threat-weather.html"
   },
   {
     "title": "About CryptoGuard.guz",

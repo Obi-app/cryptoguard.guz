@@ -4,6 +4,9 @@
   const DOWNLOAD_EXT = /\.(zip|rar|7z|tar|gz|tgz|exe|msi|dmg|pkg|apk|ipa|deb|rpm|iso|bat|cmd|ps1|dll|scr|jar|appimage)(\?|#|$)/i;
   const SUSPICIOUS_HOST = /(^|\.)(xn--|bit\.ly|tinyurl\.com|t\.co)(\.|$)/i;
   const IP_HOST = /^(\d{1,3}\.){3}\d{1,3}$/;
+  // Product brand host is not a public DNS name (.guz is not a real TLD). Map it to the live Pages site.
+  const LIVE_SITE = 'https://obi-app.github.io/cryptoguard.guz/';
+  const BRAND_HOSTS = /^(www\.)?cryptoguard\.guz$/i;
 
   function looksLikeDestination(raw) {
     const text = String(raw || '').trim();
@@ -15,13 +18,33 @@
   function normalizeUrl(raw) {
     const text = String(raw || '').trim();
     if (!text) throw new Error('No destination entered');
-    return new URL(text.includes('://') ? text : 'https://' + text);
+    const url = new URL(text.includes('://') ? text : 'https://' + text);
+    // Brand host always maps to the fixed live Pages origin — never join unsanitized paths
+    // (new URL(suffix, base) would treat absolute/protocol-relative paths as a new origin).
+    if (BRAND_HOSTS.test(url.hostname)) return new URL(LIVE_SITE);
+    return url;
+  }
+
+  function isLivePagesSite(url) {
+    return url.hostname === 'obi-app.github.io' && /^\/cryptoguard\.guz(\/|$)/i.test(url.pathname);
   }
 
   /** Site home page for a destination query (scheme + host + /), Google-style. */
   function homepageUrl(raw) {
+    if (isBrandAlias(raw)) return LIVE_SITE;
     const url = normalizeUrl(raw);
+    if (isLivePagesSite(url)) return LIVE_SITE;
     return url.origin + '/';
+  }
+
+  function isBrandAlias(raw) {
+    try {
+      const text = String(raw || '').trim();
+      const host = new URL(text.includes('://') ? text : 'https://' + text).hostname;
+      return BRAND_HOSTS.test(host);
+    } catch (err) {
+      return false;
+    }
   }
 
   function localSignals(url) {
@@ -98,6 +121,12 @@
     }
 
     const signals = localSignals(url);
+    if (isBrandAlias(raw) || (url.hostname === 'obi-app.github.io' && /cryptoguard\.guz/i.test(url.pathname))) {
+      signals.unshift({
+        level: 'info',
+        text: 'CryptoGuard.guz is the product name. The live public site is ' + LIVE_SITE + ' (brand host is not a public DNS domain).'
+      });
+    }
     let dns = null;
     let probe = null;
     try {
@@ -194,6 +223,8 @@
   global.CryptoGuardDestination = {
     looksLikeDestination,
     homepageUrl,
+    isBrandAlias,
+    liveSiteUrl: LIVE_SITE,
     checkDestination,
     renderReport,
     badgeForReport

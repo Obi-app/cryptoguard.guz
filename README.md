@@ -1,15 +1,34 @@
-# CryptoGuard.GUZ homepage
+# CryptoGuard.guz homepage
 
 Public search homepage: https://obi-app.github.io/cryptoguard.guz/
 
-GitHub Pages publishes the static site for free from `main`. The homepage sends web searches to Google; CryptoGuard does not operate its own web crawler or index. Google receives queries when visitors search.
+# CryptoGuard Homepage — Public Settings Edition
+
+Open `index.html` in a modern browser to preview, or run `npm start` for the local preview server on port 10000.
+
+## Included
+- Original CryptoGuard branding and sky-blue / vivid-green / white palette
+- Responsive public homepage with search, Ask AI, Explore cards, Security, About, and public settings
+- Topic chips that open results right away
+- Public settings: appearance, Safe Search request, topic-chip Ask AI preference, result tab preference, region, language preference, larger text, reduced motion, and local preference storage
+- No sign-in required for public preferences
+
+## Important demo limitations
+- Search is currently routed to DuckDuckGo; this is not an independent CryptoGuard search index.
+- Ask AI opens Duck.ai (an external AI assistant) with your question. CryptoGuard.guz does not run its own AI model and cannot follow people around other websites after they leave this page.
+- Safe Search is passed as a request parameter to the web search provider; provider behavior may vary.
+- Preferences are stored in browser local storage only when enabled.
+- Language selection is a preference only; full translations are not implemented.
+- Trust Passport has been removed from the public homepage in this version.
+- No backend, user accounts, authentication, owner controls, or live crypto market data are included.
+
+## Copyright
+The page uses original CryptoGuard-authored layout, wording, styling, and a simple custom shield mark. It does not use Google logos, Google source code, or copied proprietary assets. General search-engine usability conventions are not exclusive to one provider.
 
 ## Security and maintenance
 
-The static page uses a restrictive Content Security Policy and a no-referrer policy. GitHub Pages provides HTTPS. The scheduled `CryptoGuard site health` workflow checks the public homepage and stylesheet over HTTPS, verifies expected security controls, and also runs after a successful site deployment. Dependabot checks GitHub Actions weekly and proposes updates for review.
-
-These checks detect problems; they do not repair or rewrite the website automatically. Website changes still require review and a normal deployment.
-
-This is a search homepage, not a protected browser. Guardian threat detection, malware scanning, download quarantine, website permission controls, and cryptocurrency wallet protections are not implemented here.
+GitHub Pages publishes the static site for free from `main`. The scheduled `CryptoGuard site health` workflow checks the public homepage and stylesheet over HTTPS and looks for the expected security controls. Dependabot proposes GitHub Actions updates each week.
 
 The Node preview server adds response security headers locally; GitHub Pages hosts static files and does not run that server. Do not put credentials, API keys, or private data in this public repository.
+
+Guardian threat detection, malware scanning, download quarantine, website permission controls, and cryptocurrency wallet protections are not implemented here.

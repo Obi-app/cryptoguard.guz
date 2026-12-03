@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#e7f8ff">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; form-action https://duckduckgo.com; base-uri 'none'; object-src 'none'">
 <meta name="description" content="CryptoGuard — a clear, privacy-minded place to search, learn and explore online security.">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#e7f7ff">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; form-action https://duckduckgo.com; base-uri 'none'; object-src 'none'">
 <title>CryptoGuard.GUZ — Search with clarity</title>
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -17,13 +17,13 @@
     CryptoGuard
   </a>
   <nav class="nav" aria-label="Main navigation">
-    <a href="#explore">Explore</a><a href="#news">News</a><a href="#crypto">Crypto</a><a href="#learn">Learn</a><a href="#downloads">Downloads</a>
+    <a href="#explore">Explore</a><a href="#security">Security</a><a href="#about">About</a>
     <button class="settings-trigger" id="openSettings" type="button" aria-haspopup="dialog"><span aria-hidden="true">⚙</span> Settings</button>
   </nav>
 </header>
 <main>
 <section class="hero">
-  <span class="eyebrow">● SEARCH · LEARN · EXPLORE</span>
+  <span class="eyebrow">● SEARCH WITH CLARITY</span>
   <h1>Explore the web.<br><span class="gradient">Stay more aware.</span></h1>
   <p class="sub">A fresh place to search, discover crypto knowledge and explore online information.</p>
   <form class="searchbox" id="searchForm" role="search" action="https://duckduckgo.com/" method="get">
@@ -31,8 +31,7 @@
     <input id="query" name="q" type="search" placeholder="Search the web with CryptoGuard" aria-label="Search the web" required>
     <button type="submit">Search</button>
   </form>
-  <p class="search-hint">A simple starting point for the open web. Search is currently powered by an external provider.</p>
-  <div class="quick" aria-label="Search categories"><button type="button" data-query="">All</button><button type="button" data-query="images ">Images</button><button type="button" data-query="videos ">Videos</button><button type="button" data-query="news ">News</button><button type="button" data-query="cryptocurrency ">Crypto</button></div>
+  <p class="search-hint">Web search is currently provided by an external search partner.</p>
   <div class="quick">
     <button type="button" data-query="crypto security basics">Crypto security</button>
     <button type="button" data-query="how to protect my privacy online">Online privacy</button>
@@ -40,41 +39,21 @@
   </div>
 </section>
 <section class="section" id="explore">
-  <div class="section-head"><h2>Explore CryptoGuard</h2><p>A colorful home for search, crypto knowledge, news, learning and downloads.</p></div>
+  <div class="section-head"><h2>Explore CryptoGuard</h2><p>Useful starting points for search and privacy.</p></div>
   <div class="cards">
-    <article class="tile"><div class="tile-icon" aria-hidden="true">⌕</div><h3>Web search</h3><p>Find information across the web through our current search integration.</p><a href="#searchForm" data-fill="">Start searching →</a></article>
-    <article class="tile" id="crypto"><div class="tile-icon" aria-hidden="true">◈</div><h3>Crypto safety</h3><p>Learn about wallet protection, exchange security, scams and responsible crypto habits.</p><a href="#searchForm" data-fill="crypto security">Explore crypto →</a></article>
-    <article class="tile" id="news"><div class="tile-icon" aria-hidden="true">▤</div><h3>Latest news</h3><p>Explore current technology, digital safety and cryptocurrency reporting from the wider web.</p><a href="#searchForm" data-fill="technology and crypto news">Explore news →</a></article>
-    <article class="tile" id="learn"><div class="tile-icon" aria-hidden="true">✧</div><h3>Learn &amp; protect</h3><p>Build practical knowledge about privacy, blockchain, passwords and safer browsing.</p><a href="#searchForm" data-fill="online security learning">Start learning →</a></article>
-    <article class="tile"><div class="tile-icon" aria-hidden="true">◎</div><h3>Community</h3><p>A future space for people to share knowledge and discuss safer digital experiences.</p><span class="soon">Coming later</span></article>
-    <article class="tile" id="downloads"><div class="tile-icon" aria-hidden="true">↓</div><h3>Downloads</h3><p>Find future CryptoGuard apps and tools for supported devices.</p><span class="soon">Downloads in development</span></article>
-    <article class="tile"><div class="tile-icon" aria-hidden="true">▤</div><h3>Privacy Receipt</h3><p>See a plain-language explanation of what this demo stores and how local preferences work.</p><a href="#privacy-note">View privacy details →</a></article>
+    <article class="tile"><div class="tile-icon">⌕</div><h3>Web search</h3><p>Find information across the web through our current search integration.</p><a href="#searchForm" data-fill="">Start searching →</a></article>
+    <article class="tile"><div class="tile-icon">▤</div><h3>Privacy Receipt</h3><p>See a plain-language explanation of what this demo stores and how local preferences work.</p><a href="#privacy-note">View privacy details →</a></article>
   </div>
   <div class="info-strip" id="about"><div><h3>Settings that belong to you</h3><p>Adjust appearance, search preferences, language and accessibility without creating an account.</p></div><button class="outline" type="button" id="openSettings2">Open public settings</button></div>
   <div class="privacy-note">
-    <p id="privacy-note"><strong>Privacy Receipt:</strong> This demo does not create an account. If you enable “Remember settings on this device,” preferences are stored in this browser using local storage. Search terms are sent to the external search provider when you search. Guardian threat detection, malware scanning, and wallet protection are not part of this website.</p>
+    <p id="privacy-note"><strong>Privacy Receipt:</strong> This demo does not create an account. If you enable “Remember settings on this device,” preferences are stored in this browser using local storage. Search terms are sent to the external search provider when you search.</p>
   </div>
 </section>
 </main>
-
-<section class="bottom-area" aria-label="CryptoGuard footer">
-  <div class="bottom-cta">
-    <div class="bottom-cta-copy"><h2>Explore with more clarity.</h2><p>Search the open web, build your digital knowledge and make informed choices. CryptoGuard is growing step by step, with transparency at its core.</p></div>
-    <a class="cta-link" href="#searchForm">Start exploring <span aria-hidden="true">→</span></a>
-  </div>
-  <footer class="footer-panel">
-    <div class="footer-grid">
-      <div class="footer-intro"><div class="footer-brand">CryptoGuard</div><p>An independent project focused on clearer search, practical learning and safer digital habits.</p></div>
-      <div class="footer-col"><h3>Discover</h3><a href="#explore">Explore CryptoGuard</a><a href="#news">Technology &amp; news</a><a href="#crypto">Crypto safety</a><a href="#learn">Learning resources</a></div>
-      <div class="footer-col"><h3>Get started</h3><a href="#searchForm">Web search</a><a href="#downloads">Downloads</a><a href="#about">About this project</a><a href="#privacy-note">Privacy Receipt</a></div>
-      <div class="footer-col"><h3>Your preferences</h3><button type="button" id="footerSettings">Public settings</button><a href="#privacy-note">How this demo works</a><a href="#top">Back to top ↑</a></div>
-    </div>
-    <div class="footer-bottom"><span>© 2026 CryptoGuard. Independent project.</span><span class="footer-note"><i class="footer-dot" aria-hidden="true"></i> Public demo · External search provider</span><span>Original interface · No affiliation with other search brands</span></div>
-  </footer>
-</section>
+<footer><span>© 2026 CryptoGuard. Independent project.</span><span>Original CryptoGuard design · Public demo</span></footer>
 
 <dialog id="settingsDialog" aria-labelledby="settingsTitle">
-  <div class="panel-head"><div><h2 id="settingsTitle">Public settings</h2><small>Make CryptoGuard feel right for you</small></div><button class="close" id="closeSettings" type="button" aria-label="Close settings">×</button></div>
+  <div class="panel-head"><div><h2 id="settingsTitle">Public settings</h2><small class="panel-sub">Make CryptoGuard feel right for you</small></div><button class="close" id="closeSettings" type="button" aria-label="Close settings">×</button></div>
   <div class="panel-body">
     <div class="setting"><div><strong>Appearance</strong><small>Choose the look of this page</small></div><select id="theme"><option value="system">Use device setting</option><option value="light">Light</option><option value="dark">Dark</option></select></div>
     <div class="setting"><div><strong>Safe Search</strong><small>Request filtered results from the search provider</small></div><input class="switch" type="checkbox" id="safeSearch" checked aria-label="Safe Search"></div>

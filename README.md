@@ -1,6 +1,6 @@
 # CryptoGuard.guz homepage
 
-Public search homepage: https://obi-app.github.io/cryptoguard.guz/
+Public search homepage (free on the internet for anyone): https://obi-app.github.io/cryptoguard.guz/
 
 # CryptoGuard Homepage — Public Settings Edition
 
@@ -20,7 +20,7 @@ Open `index.html` in a modern browser to preview, or run `npm start` for the loc
 - CryptoGuard Search keeps results on CryptoGuard.guz (`results.html`) using a CryptoGuard content index plus open Wikipedia references. This is not a full web crawler or Google-scale index.
 - CryptoGuard AI answers on the same CryptoGuard results page from that index and open references. CryptoGuard.guz does not run a private large language model and does not meter usage on this site.
 - Safe Search is a stored preference for future ranking controls; open-reference availability still depends on Wikipedia.
-- Safe Search is passed as a request parameter to the web search provider; provider behavior may vary.
+- Safe Search and region preferences are stored for CryptoGuard Search as the index grows; they do not fully filter open-web references yet.
 - Preferences are stored in browser local storage only when enabled.
 - Language selection is a preference only; full translations are not implemented.
 - Trust Passport has been removed from the public homepage in this version.

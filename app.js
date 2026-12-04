@@ -13,6 +13,7 @@ const defaults = {
   aiHelp: true
 };
 let prefs = { ...defaults };
+let settingsOpener = null;
 
 function loadPrefs() {
   try {
@@ -53,8 +54,9 @@ function toast(msg) {
   setTimeout(() => el.classList.remove('show'), 2200);
 }
 
-function openSettings() {
+function openSettings(event) {
   populate();
+  settingsOpener = (event && event.currentTarget) || document.activeElement;
   dialog.showModal();
 }
 
@@ -70,6 +72,13 @@ function goToResults(q, mode) {
   const url = cryptoguardResultsUrl(query, mode);
   if (prefs.newTab) window.open(url, '_blank', 'noopener,noreferrer');
   else location.assign(url);
+}
+
+if (window.CryptoGuardA11y && dialog) {
+  window.CryptoGuardA11y.enhanceDialog(dialog, {
+    getReturnFocus: () => settingsOpener || $('openSettings'),
+    initialFocus: () => $('theme') || $('closeSettings')
+  });
 }
 
 $('openSettings').addEventListener('click', openSettings);

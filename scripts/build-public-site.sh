@@ -16,8 +16,10 @@ allow=(
   software.html
   mirror.html
   threat-weather.html
+  site-map.html
   404.html
   app.js
+  a11y.js
   results.js
   mirror.js
   destination-check.js

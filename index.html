@@ -29,7 +29,7 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body id="top">
-<a class="skip-link" href="#searchForm">Skip to search</a>
+<a class="skip-link" href="#query">Skip to search</a>
 <header class="topbar">
   <a class="brand" href="threat-weather.html" aria-label="CryptoGuard Global Threat Weather">
     <img class="mark" src="logo.svg" width="38" height="38" alt="">
@@ -68,12 +68,13 @@
 <section class="section" id="explore">
   <div class="section-head"><h2>Explore CryptoGuard.guz</h2><p>Useful starting points for search and privacy.</p></div>
   <div class="cards">
-    <article class="tile"><div class="tile-icon tile-icon-logo"><img src="logo.svg" width="28" height="28" alt=""></div><h3>CryptoGuard Search</h3><p>Search stays on CryptoGuard.guz with your logo and CryptoGuard Search results page.</p><a href="#searchForm" data-go="search">Open CryptoGuard Search →</a></article>
+    <article class="tile"><div class="tile-icon tile-icon-logo"><img src="logo.svg" width="28" height="28" alt=""></div><h3>CryptoGuard Search</h3><p>Search stays on CryptoGuard.guz with your logo and CryptoGuard Search results page.</p><a href="#query" data-go="search">Open CryptoGuard Search →</a></article>
     <article class="tile"><div class="tile-icon tile-icon-logo"><img src="logo.svg" width="28" height="28" alt=""></div><h3>Global Threat Weather™</h3><p>Illustrative cyber awareness board. Concept preview — not live threat data. Opened from the CryptoGuard logo.</p><a href="threat-weather.html">Open Threat Weather →</a></article>
     <article class="tile"><div class="tile-icon" aria-hidden="true">◎</div><h3>Digital Truth Mirror</h3><p>Educational checklist before you visit or download from the open internet. Not a live security scan.</p><a href="mirror.html">Open Truth Mirror →</a></article>
     <article class="tile"><div class="tile-icon">▤</div><h3>Privacy</h3><p>Public visitor privacy notice — original CryptoGuard wording, not copied from another brand.</p><a href="privacy.html">Open privacy center →</a></article>
     <article class="tile"><div class="tile-icon" aria-hidden="true">§</div><h3>Legal &amp; terms</h3><p>Terms of use for lawful public search and surfing — you stay responsible for destinations you open.</p><a href="legal.html">Open legal center →</a></article>
-    <article class="tile"><div class="tile-icon" aria-hidden="true">✦</div><h3>CryptoGuard AI</h3><p>Free unlimited CryptoGuard AI from the search bar. Answers are prepared on CryptoGuard.guz from the CryptoGuard index and open-internet references.</p><a href="#searchForm" data-go="search">Use CryptoGuard AI →</a></article>
+    <article class="tile"><div class="tile-icon" aria-hidden="true">✦</div><h3>CryptoGuard AI</h3><p>Free unlimited CryptoGuard AI from the search bar. Answers are prepared on CryptoGuard.guz from the CryptoGuard index and open-internet references.</p><a href="#query" data-go="search">Use CryptoGuard AI →</a></article>
+    <article class="tile"><div class="tile-icon" aria-hidden="true">☰</div><h3>Site map</h3><p>Directory of every public HTML page — aligned with sitemap.xml for people and crawlers.</p><a href="site-map.html">Open site map →</a></article>
   </div>
   <div class="info-strip"><div><h3>Settings that belong to you</h3><p>Adjust appearance, search preferences, language and accessibility without creating an account.</p></div><button class="outline" type="button" id="openSettings2">Open public settings</button></div>
   <div class="privacy-note" id="privacy-note">
@@ -105,9 +106,9 @@
   </div>
 </section>
 </main>
-<footer><span>© 2026 CryptoGuard.guz. Public free software.</span><span><a href="software.html">Software</a> · <a href="legal.html">Legal</a> · <a href="privacy-public.html">Public privacy</a></span></footer>
+<footer><span>© 2026 CryptoGuard.guz. Public free software.</span><span><a href="software.html">Software</a> · <a href="legal.html">Legal</a> · <a href="privacy-public.html">Public privacy</a> · <a href="site-map.html">Site map</a></span></footer>
 
-<dialog id="settingsDialog" aria-labelledby="settingsTitle">
+<dialog id="settingsDialog" aria-labelledby="settingsTitle" aria-modal="true">
   <div class="panel-head"><div><h2 id="settingsTitle">Public settings</h2><small class="panel-sub">Make CryptoGuard feel right for you</small></div><button class="close" id="closeSettings" type="button" aria-label="Close settings">×</button></div>
   <div class="panel-body">
     <div class="setting"><div><strong>Appearance</strong><small>Choose the look of this page</small></div><select id="theme"><option value="system">Use device setting</option><option value="light">Light</option><option value="dark">Dark</option></select></div>
@@ -123,6 +124,7 @@
   <div class="panel-actions"><button class="reset" id="resetSettings" type="button">Reset</button><button class="save" id="saveSettings" type="button">Save preferences</button></div>
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="a11y.js"></script>
 <script src="app.js"></script>
 <script src="schema.js"></script>
 </body>

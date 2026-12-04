@@ -95,8 +95,8 @@
       return { ok: true, detail: 'Browser reached the destination host (opaque response). Content was not readable due to web security rules.' };
     } catch (err) {
       const name = err && err.name;
-      if (name === 'AbortError') return { ok: false, detail: 'Destination probe timed out.' };
-      return { ok: false, detail: 'Destination probe did not complete (' + (err && err.message ? err.message : 'network error') + ').' };
+      if (name === 'AbortError')       return { ok: false, detail: 'Reachability probe timed out after a few seconds. The host may be slow, blocked, or offline.' };
+      return { ok: false, detail: 'Reachability probe did not complete (' + (err && err.message ? err.message : 'network error') + '). This does not prove the site is unsafe.' };
     } finally {
       if (timer) clearTimeout(timer);
     }
@@ -112,8 +112,8 @@
         ok: false,
         href: '',
         host: '',
-        summary: 'Could not parse that destination.',
-        signals: [{ level: 'warn', text: err.message || 'Invalid destination.' }],
+        summary: 'Could not parse that destination as a URL.',
+        signals: [{ level: 'warn', text: err.message || 'Enter a hostname or full URL (for example example.com).' }],
         dns: null,
         probe: null,
         ms: Date.now() - started
@@ -132,25 +132,32 @@
     try {
       dns = await dnsLookup(url.hostname);
       if (dns.ok) signals.push({ level: 'ok', text: 'DNS resolved for ' + url.hostname + '.' });
-      else signals.push({ level: 'warn', text: 'DNS did not return usable records for ' + url.hostname + '.' });
+      else signals.push({ level: 'warn', text: 'DNS did not return usable A/AAAA/CNAME records for ' + url.hostname + '. The name may be wrong, unregistered, or temporarily unavailable.' });
     } catch (err) {
-      signals.push({ level: 'warn', text: 'DNS check unavailable: ' + (err.message || 'error') });
+      signals.push({ level: 'warn', text: 'DNS check unavailable from this browser (' + (err.message || 'error') + '). CryptoGuard could not confirm the hostname.' });
     }
     try {
       probe = await connectivityProbe(url.toString());
       signals.push({ level: probe.ok ? 'ok' : 'warn', text: probe.detail });
     } catch (err) {
-      signals.push({ level: 'warn', text: 'Connectivity check failed: ' + (err.message || 'error') });
+      signals.push({ level: 'warn', text: 'Reachability check failed (' + (err.message || 'error') + '). CryptoGuard could not finish a basic network probe.' });
     }
 
     const hardWarn = signals.some((s) => s.level === 'warn');
+    const dnsOk = !!(dns && dns.ok);
+    let summary;
+    if (hardWarn && !dnsOk) {
+      summary = 'Basic checks found DNS or reachability problems — review the signals before you continue.';
+    } else if (hardWarn) {
+      summary = 'Connected for basic checks — review warnings before you continue.';
+    } else {
+      summary = 'Connected for basic checks — no major URL/DNS warnings from CryptoGuard’s limited probe.';
+    }
     return {
-      ok: !hardWarn && !!(dns && dns.ok),
+      ok: !hardWarn && dnsOk,
       href: url.toString(),
       host: url.hostname,
-      summary: hardWarn
-        ? 'Connected for basic checks — review warnings before you continue.'
-        : 'Connected for basic checks — no major URL/DNS warnings from CryptoGuard’s limited probe.',
+      summary,
       signals,
       dns,
       probe,
@@ -189,7 +196,7 @@
     });
     const note = document.createElement('p');
     note.className = 'dest-note';
-    note.textContent = 'CryptoGuard connects to the destination for DNS and basic reachability only. This is not a malware, phishing, or Guardian threat scan and cannot certify a site as safe.';
+    note.textContent = 'CryptoGuard connects for DNS lookup and a basic reachability probe only. Opaque browser responses are not content inspection. This is not a malware, phishing, or Guardian threat scan and cannot certify a site as safe.';
     container.appendChild(head);
     container.appendChild(ul);
     if (opts.homeUrl) {
@@ -216,7 +223,7 @@
     const span = document.createElement('span');
     span.className = 'dest-badge dest-' + (report && report.ok ? 'ok' : 'warn');
     span.textContent = report && report.ok ? 'DNS/reachability OK' : 'DNS/reachability warnings';
-    span.title = (report && report.summary ? report.summary + ' ' : '') + 'Basic DNS and reachability only — not a malware scan.';
+    span.title = (report && report.summary ? report.summary + ' ' : '') + 'Basic DNS and reachability only — not a malware or phishing scan.';
     return span;
   }
 

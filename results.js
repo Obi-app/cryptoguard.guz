@@ -162,7 +162,8 @@ async function attachDestinationBadges(cards) {
       pending.replaceWith(api.badgeForReport(report));
     } catch (err) {
       pending.className = 'dest-badge dest-warn';
-      pending.textContent = 'Check unavailable';
+      pending.textContent = 'DNS/reachability check unavailable';
+      pending.title = 'CryptoGuard could not finish a basic DNS/reachability probe for this link. That is not a malware verdict.';
     }
   }));
 }
@@ -198,8 +199,8 @@ async function runDirectDestinationCheck(query) {
   }
   section.hidden = false;
   reportBox.hidden = false;
-  reportBox.innerHTML = '<h2 id="destHeading">Destination check</h2><p class="dest-summary">Connecting to the destination for DNS and basic reachability…</p>' +
-    (homeUrl ? '<p class="dest-redirect-note">After the check, CryptoGuard opens the site homepage like a direct web search.</p>' : '');
+  reportBox.innerHTML = '<h2 id="destHeading">Destination check</h2><p class="dest-summary">Running DNS lookup and a basic reachability probe…</p>' +
+    (homeUrl ? '<p class="dest-redirect-note">If checks look clear, CryptoGuard opens the site homepage like a direct web search. This is not a malware scan.</p>' : '');
   const report = await api.checkDestination(query);
   const hardWarn = !!(report && report.signals && report.signals.some((s) => s.level === 'warn'));
   const autoGo = !!(homeUrl && !hardWarn && !stayOnResults());
@@ -209,7 +210,7 @@ async function runDirectDestinationCheck(query) {
     redirectNote: autoGo
       ? 'Opening the homepage now… (add &stay=1 to the URL to keep results on CryptoGuard.guz)'
       : (hardWarn
-        ? 'Warnings found — review them, then use Go to homepage when you are ready.'
+        ? 'Warnings found — CryptoGuard will not auto-open. Review the signals, then use Go to homepage when you are ready.'
         : (stayOnResults() ? 'Staying on CryptoGuard results (stay=1).' : ''))
   });
   if (autoGo) scheduleHomepageRedirect(homeUrl, 1200);
@@ -410,11 +411,11 @@ async function runSearch(query) {
 
   if (!query) {
     document.title = 'CryptoGuard Search';
-    status.textContent = 'Type a question in CryptoGuard Search.';
+    status.textContent = 'Type a question in CryptoGuard Search to see on-site matches and open-internet references.';
     if (safeNote) safeNote.hidden = true;
     if (destSection) destSection.hidden = true;
-    renderCards(ownTarget, [], 'No CryptoGuard matches yet.', terms, true);
-    renderCards(webTarget, [], 'No open-internet references yet.', terms, false);
+    renderCards(ownTarget, [], 'Nothing to show yet — enter a search above.', terms, true);
+    renderCards(webTarget, [], 'Open-internet references appear here after you search.', terms, false);
     return;
   }
 
@@ -425,9 +426,11 @@ async function runSearch(query) {
 
   try {
     const directCheckPromise = runDirectDestinationCheck(query).catch(() => null);
+    let ownFailed = false;
+    let webFailed = false;
     const [own, web] = await Promise.all([
-      loadOwnIndex(query).catch(() => []),
-      loadOpenInternet(query).catch(() => [])
+      loadOwnIndex(query).catch(() => { ownFailed = true; return []; }),
+      loadOpenInternet(query).catch(() => { webFailed = true; return []; })
     ]);
 
     if (safeNote) {
@@ -437,16 +440,26 @@ async function runSearch(query) {
         : '';
     }
 
+    const ownEmpty = ownFailed
+      ? 'CryptoGuard index could not be loaded right now. Refresh and try again.'
+      : 'No matching pages in the CryptoGuard index for this query.';
+    const webEmpty = webFailed
+      ? 'Open-internet references are unavailable right now (network or source limit). CryptoGuard is not a full-web crawler.'
+      : 'No open-internet references matched this query from Wikipedia / Instant Answer sources.';
+
     let webCards = [];
     if (mode === 'ai') {
       const aiCard = buildAiSummary(own, web, query);
-      renderCards(ownTarget, [aiCard, ...own].slice(0, 7), 'No CryptoGuard matches yet.', terms, !own.length && !web.length);
+      renderCards(ownTarget, [aiCard, ...own].slice(0, 7), ownEmpty, terms, !own.length && !web.length);
     } else {
-      renderCards(ownTarget, own, 'No matching pages in the CryptoGuard index for this query.', terms, !own.length && !web.length);
+      renderCards(ownTarget, own, ownEmpty, terms, !own.length && !web.length);
     }
-    webCards = renderCards(webTarget, web, 'No open-internet references found for this query.', terms, false);
+    webCards = renderCards(webTarget, web, webEmpty, terms, false);
 
     const ownCount = mode === 'ai' ? Math.min(own.length + 1, 7) : own.length;
+    const failBits = [];
+    if (ownFailed) failBits.push('index unavailable');
+    if (webFailed) failBits.push('open-internet lookup unavailable');
     status.textContent = mode === 'ai'
       ? `CryptoGuard AI answer for “${query}” · ${ownCount} CryptoGuard card${ownCount === 1 ? '' : 's'}, ${web.length} open-internet reference${web.length === 1 ? '' : 's'} · checking destinations…`
       : `CryptoGuard Search results for “${query}” · ${own.length} on-site, ${web.length} open-internet reference${web.length === 1 ? '' : 's'} · checking destinations…`;
@@ -456,14 +469,17 @@ async function runSearch(query) {
       attachDestinationBadges(webCards)
     ]);
 
-    status.textContent = mode === 'ai'
-      ? `CryptoGuard AI answer for “${query}” · ${ownCount} CryptoGuard card${ownCount === 1 ? '' : 's'}, ${web.length} open-internet reference${web.length === 1 ? '' : 's'}` + (directReport ? ' · DNS/reachability checked' : '')
-      : `CryptoGuard Search results for “${query}” · ${own.length} on-site, ${web.length} open-internet reference${web.length === 1 ? '' : 's'}` + (directReport || web.length ? ' · DNS/reachability checked' : '');
+    let done = mode === 'ai'
+      ? `CryptoGuard AI answer for “${query}” · ${ownCount} CryptoGuard card${ownCount === 1 ? '' : 's'}, ${web.length} open-internet reference${web.length === 1 ? '' : 's'}`
+      : `CryptoGuard Search results for “${query}” · ${own.length} on-site, ${web.length} open-internet reference${web.length === 1 ? '' : 's'}`;
+    if (directReport || web.length) done += ' · DNS/reachability checked';
+    if (failBits.length) done += ' · ' + failBits.join(' · ');
+    status.textContent = done;
   } catch (err) {
-    status.textContent = 'CryptoGuard Search could not finish that lookup.';
+    status.textContent = 'CryptoGuard Search could not finish that lookup. Check your connection and try again.';
     if (safeNote) safeNote.hidden = true;
     if (destSection) destSection.hidden = true;
-    renderCards(ownTarget, [], 'No CryptoGuard matches yet.', terms, true);
+    renderCards(ownTarget, [], 'CryptoGuard could not finish this search. Try again in a moment.', terms, true);
     renderCards(webTarget, [], 'Open-internet references are unavailable right now.', terms, false);
   }
 }

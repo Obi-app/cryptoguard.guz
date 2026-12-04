@@ -124,5 +124,23 @@
     "summary": "CryptoGuard can limit animated transitions from Settings, and also respects your device’s reduced-motion preference when available.",
     "tags": ["accessibility", "motion", "settings", "a11y"],
     "href": "./#explore"
+  },
+  {
+    "title": "Destination DNS and reachability check",
+    "summary": "On URL-style searches and open-internet result links, CryptoGuard runs DNS lookup and a basic reachability probe. That is not a malware, phishing, or Guardian scan.",
+    "tags": ["destination", "dns", "reachability", "url", "connect", "probe"],
+    "href": "./results.html?q=example.com&stay=1"
+  },
+  {
+    "title": "Public site map",
+    "summary": "Human-readable directory of every visitor-facing HTML page on CryptoGuard.guz, aligned with sitemap.xml for discovery.",
+    "tags": ["sitemap", "site map", "directory", "pages", "discovery", "index"],
+    "href": "./site-map.html"
+  },
+  {
+    "title": "Skip to search accessibility",
+    "summary": "Keyboard users can activate Skip to search to move focus into the CryptoGuard Search field. Settings dialog restores focus on close.",
+    "tags": ["accessibility", "skip link", "keyboard", "focus", "a11y"],
+    "href": "./#query"
   }
 ]

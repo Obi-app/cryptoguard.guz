@@ -54,6 +54,12 @@
     "href": "./software.html"
   },
   {
+    "title": "Download CryptoGuard",
+    "summary": "Install CryptoGuard.guz as a free app on a phone or computer. Anyone can download and use it. Not a Play Store or App Store listing.",
+    "tags": ["download", "install", "app", "home screen", "free"],
+    "href": "./download.html"
+  },
+  {
     "title": "Digital Truth Mirror",
     "summary": "Educational checklist before you visit a website or download a file from the open internet. Not a live malware or phishing scan. Used before leaving for open-internet destinations.",
     "tags": ["truth mirror", "download", "checklist", "safety", "education"],

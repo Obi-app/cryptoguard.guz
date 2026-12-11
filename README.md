@@ -24,7 +24,7 @@ Open `index.html` in a modern browser to preview, or run `npm start` for the loc
 ## Product surface
 - Public free service on GitHub Pages — share the URL; no invite required
 - Independent CryptoGuard branding: original logo (`logo.svg`), tab icon (`favicon.svg`), share image (`og-image.png`)
-- Installable web app manifest (`site.webmanifest`)
+- Installable web app: manifest (`site.webmanifest`), service worker (`sw.js`), and Download page (`download.html`) so anyone can add CryptoGuard to a phone or computer. This is a browser install, not a Play Store or App Store listing.
 - Discovery helpers: `robots.txt`, `sitemap.xml`, `llms.txt`, Open Graph / Twitter cards, structured data via `schema.js`
 - CryptoGuard Search and **CryptoGuard AI** on the search bar, Explore cards, Security, Software, and public settings
 - Free unlimited CryptoGuard Search and CryptoGuard AI on this site: no account, no paid plan, no CryptoGuard.guz usage caps

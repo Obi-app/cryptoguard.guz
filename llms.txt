@@ -5,6 +5,7 @@
 - Site: https://obi-app.github.io/cryptoguard.guz/
 - Note: CryptoGuard.guz is the product name. The live public address is the GitHub Pages URL above; cryptoguard.guz is not a resolvable public DNS domain.
 - Product page: https://obi-app.github.io/cryptoguard.guz/software.html
+- Download / install: https://obi-app.github.io/cryptoguard.guz/download.html
 - Search: https://obi-app.github.io/cryptoguard.guz/results.html
 - Privacy: https://obi-app.github.io/cryptoguard.guz/privacy.html
 - Legal: https://obi-app.github.io/cryptoguard.guz/legal.html
@@ -15,6 +16,7 @@
 ## What it is
 CryptoGuard.guz is independent public software with CryptoGuard Search and CryptoGuard AI.
 No account is required. CryptoGuard Search and CryptoGuard AI are free and unlimited on this site.
+Anyone can install CryptoGuard as a browser app from the Download page. It is not published on Google Play or the Apple App Store.
 The public site is on the open internet. Search keeps results on CryptoGuard.guz and looks up open-internet references from public sources.
 On every search, CryptoGuard connects to listed destinations for DNS and basic reachability. That is not malware or phishing scanning.
 URL-style searches then open the destination homepage directly (Google-style). Open-internet result links also open destinations directly.

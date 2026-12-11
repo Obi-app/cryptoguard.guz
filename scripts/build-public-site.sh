@@ -14,6 +14,7 @@ allow=(
   legal.html
   terms.html
   software.html
+  download.html
   mirror.html
   threat-weather.html
   404.html
@@ -24,11 +25,17 @@ allow=(
   threat-weather.js
   privacy-nav.js
   schema.js
+  install.js
+  sw.js
   styles.css
   logo.svg
   favicon.svg
+  icon-192.png
+  icon-512.png
+  apple-touch-icon.png
   og-image.png
   site.webmanifest
+  cryptoguard.url
   robots.txt
   sitemap.xml
   llms.txt

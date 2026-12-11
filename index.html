@@ -6,6 +6,8 @@
 <meta name="description" content="CryptoGuard.guz — public free search software with CryptoGuard Search, CryptoGuard AI, original logo, and no account required.">
 <meta name="robots" content="index,follow">
 <meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CryptoGuard">
 <meta name="theme-color" content="#e7f7ff">
 <meta name="application-name" content="CryptoGuard.guz">
 <link rel="canonical" href="https://obi-app.github.io/cryptoguard.guz/">
@@ -24,7 +26,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://en.wikipedia.org https://api.duckduckgo.com; form-action 'self'; base-uri 'none'; object-src 'none'">
 <title>CryptoGuard.guz — Public free search software</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="logo.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -36,7 +38,7 @@
     <span class="brand-text">CryptoGuard<span class="brand-suffix">.guz</span></span>
   </a>
   <nav class="nav" aria-label="Main navigation">
-    <a href="#explore">Explore</a><a href="#security">Security</a><a href="mirror.html">Truth Mirror</a><a href="threat-weather.html">Threat Weather</a><a href="legal.html">Legal</a><a href="privacy.html">Privacy</a><a href="software.html">Software</a>
+    <a href="#explore">Explore</a><a href="#security">Security</a><a href="mirror.html">Truth Mirror</a><a href="threat-weather.html">Threat Weather</a><a href="legal.html">Legal</a><a href="privacy.html">Privacy</a><a href="download.html">Download</a><a href="software.html">Software</a>
     <button class="settings-trigger" id="openSettings" type="button" aria-haspopup="dialog"><span aria-hidden="true">⚙</span> Settings</button>
   </nav>
 </header>
@@ -58,6 +60,7 @@
   </form>
   <p class="free-banner" id="free-unlimited"><strong>Free · Unlimited on this site</strong> No account, no paid plan, and no CryptoGuard.guz usage caps on CryptoGuard Search or CryptoGuard AI.</p>
   <p class="public-url-banner" id="public-url"><strong>Public website address:</strong> <a href="https://obi-app.github.io/cryptoguard.guz/">https://obi-app.github.io/cryptoguard.guz/</a> — use this link in your browser. <span class="public-url-note">CryptoGuard.guz is the product name; it is not a separate DNS domain on the public internet yet.</span></p>
+  <p class="install-banner"><a class="software-primary" href="download.html">Download the app</a> <button class="software-secondary install-inline" type="button" data-install-app>Install on this device</button></p>
   <p class="search-hint">CryptoGuard Search is public on the internet and keeps results on CryptoGuard.guz. It matches your CryptoGuard index and open-internet references (such as Wikipedia and public Instant Answer data) inside your CryptoGuard results page — it is not a Google-scale crawl, and it does not open another brand’s results page.</p>
   <div class="quick">
     <button type="button" data-query="crypto security basics">Crypto security</button>
@@ -105,7 +108,7 @@
   </div>
 </section>
 </main>
-<footer><span>© 2026 CryptoGuard.guz. Public free software.</span><span><a href="software.html">Software</a> · <a href="legal.html">Legal</a> · <a href="privacy-public.html">Public privacy</a></span></footer>
+<footer><span>© 2026 CryptoGuard.guz. Public free software.</span><span><a href="download.html">Download</a> · <a href="software.html">Software</a> · <a href="legal.html">Legal</a> · <a href="privacy-public.html">Public privacy</a></span></footer>
 
 <dialog id="settingsDialog" aria-labelledby="settingsTitle">
   <div class="panel-head"><div><h2 id="settingsTitle">Public settings</h2><small class="panel-sub">Make CryptoGuard feel right for you</small></div><button class="close" id="closeSettings" type="button" aria-label="Close settings">×</button></div>
@@ -125,5 +128,6 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="app.js"></script>
 <script src="schema.js"></script>
+<script src="install.js"></script>
 </body>
 </html>

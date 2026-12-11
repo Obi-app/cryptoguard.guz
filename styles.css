@@ -131,7 +131,12 @@ body.dark .weather-pill{background:#1d4d3a;border-color:#2f6b52;color:#d7f5e4}
 @media(max-width:900px){.weather-grid{grid-template-columns:1fr}.weather-stat-row{grid-template-columns:1fr 1fr}.weather-toolbar-note{margin-left:0}}
 .software-eyebrow{margin:0 auto 14px}.software-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:8px auto 0;max-width:640px}
 .software-primary,.software-secondary{display:inline-flex;align-items:center;justify-content:center;border-radius:12px;padding:12px 18px;font-weight:750;text-decoration:none}
-.software-primary{color:#fff;background:linear-gradient(110deg,var(--blue),var(--green))}
+.software-primary{color:#fff;background:linear-gradient(110deg,var(--blue),var(--green));border:0;cursor:pointer;font:inherit}
+.install-banner{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:14px 0 0}
+#installStatus{max-width:720px;margin:16px auto 0;text-align:center}
+.download-page .privacy-panel,.privacy-hero .privacy-panel{max-width:none}
+.install-inline{border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;font:inherit}
+button.software-secondary{border:1px solid #c9e0e8;background:#fff;color:var(--ink)}
 .software-secondary{color:#176e9f;background:#fff;border:1px solid #b9d9e6}
 .software-panel code{font-size:12px;background:var(--soft);padding:1px 6px;border-radius:6px}
 body.dark .software-secondary{background:#17394b;color:#cce3ed;border-color:#315568}

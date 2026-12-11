@@ -3,7 +3,7 @@
 (function () {
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('sw.js').catch(() => {});
+      navigator.serviceWorker.register('sw.js', { scope: './' }).catch(() => {});
     });
   }
 
@@ -32,6 +32,7 @@
   }
 
   window.addEventListener('beforeinstallprompt', (event) => {
+    if (!buttons().length || standalone()) return;
     event.preventDefault();
     deferred = event;
     buttons().forEach((btn) => { btn.hidden = false; });
@@ -57,8 +58,12 @@
       return;
     }
     const help = document.getElementById('installHelp');
-    if (help) help.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    setStatus('Use the steps below to add CryptoGuard to this device.');
+    if (help) {
+      help.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setStatus('Use the steps below to add CryptoGuard to this device.');
+      return;
+    }
+    window.location.href = 'download.html#installHelp';
   });
 
   refreshButtons();

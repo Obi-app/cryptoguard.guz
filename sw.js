@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE = 'cryptoguard-shell-v1';
+const CACHE = 'cryptoguard-shell-v2';
 const SHELL = [
   './',
   './index.html',
@@ -45,6 +45,14 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+function offlinePage(req) {
+  return caches.match(req).then((hit) => {
+    if (hit) return hit;
+    const file = new URL(req.url).pathname.split('/').pop() || 'index.html';
+    return caches.match('./' + file).then((page) => page || caches.match('./index.html'));
+  });
+}
+
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
@@ -54,24 +62,23 @@ self.addEventListener('fetch', (event) => {
   if (req.mode === 'navigate') {
     event.respondWith(
       fetch(req).then((res) => {
-        const copy = res.clone();
-        caches.open(CACHE).then((cache) => cache.put(req, copy)).catch(() => {});
+        if (res && res.ok && url.search === '') {
+          const copy = res.clone();
+          caches.open(CACHE).then((cache) => cache.put(req, copy)).catch(() => {});
+        }
         return res;
-      }).catch(() => caches.match(req).then((hit) => hit || caches.match('./index.html')))
+      }).catch(() => offlinePage(req))
     );
     return;
   }
 
   event.respondWith(
-    caches.match(req).then((hit) => {
-      const fresh = fetch(req).then((res) => {
-        if (res && res.ok) {
-          const copy = res.clone();
-          caches.open(CACHE).then((cache) => cache.put(req, copy)).catch(() => {});
-        }
-        return res;
-      }).catch(() => hit);
-      return hit || fresh;
-    })
+    fetch(req).then((res) => {
+      if (res && res.ok) {
+        const copy = res.clone();
+        caches.open(CACHE).then((cache) => cache.put(req, copy)).catch(() => {});
+      }
+      return res;
+    }).catch(() => caches.match(req))
   );
 });

@@ -34,7 +34,7 @@ jobs:
           css_result="$(curl --proto '=https' --proto-redir '=https' --fail --silent --show-error --location --max-redirs 3 --output "$css" --write-out '%{http_code} %{content_type}' "$site/styles.css")"
           [[ "$css_result" == 200\ text/css* ]]
           test -s "$css"
-          for path in legal.html terms.html privacy-public.html software.html results.html mirror.html threat-weather.html destination-check.js; do
+          for path in legal.html terms.html privacy-public.html software.html download.html results.html mirror.html threat-weather.html destination-check.js install.js sw.js site.webmanifest; do
             code="$(curl --proto '=https' --proto-redir '=https' --fail --silent --show-error --location --max-redirs 3 --output /dev/null --write-out '%{http_code}' "$site/$path")"
             [[ "$code" == "200" ]]
           done
